@@ -1,0 +1,25 @@
+{% if product.media.size > 0 %}
+<div class="product-gallery_cst">
+  <!-- Main slider -->
+  <div class="product-main-slider">
+    {% for media in product.media %}
+      <div class="product-main-slide">
+        {% if media.media_type == 'image' %}
+          <img src="{{ media | image_url: width: 800 }}" alt="{{ media.alt | escape }}" width="" height="" />
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Thumbnail slider -->
+  <div class="product-thumb-slider">
+    {% for media in product.media %}
+      <div class="product-thumb-slide">
+        {% if media.media_type == 'image' %}
+          <img src="{{ media | image_url: width: 150 }}" alt="{{ media.alt | escape }}" width="" height="" >
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,93 @@
+{% comment %}
+  Section: Collection Tab
+{% endcomment %}
+
+<div class="collection-tab-section">
+  <div class="full-container">
+    <!-- Category Tabs -->
+    <div class="coll-bnnr-content">
+      <div class="page-width">
+        <div class="collection-tabs center">
+          {% for block in section.blocks %}
+            <a class="tab-btn {% if request.path == block.settings.category_link  %} active{% endif %}" href="{{ block.settings.category_link }}">
+              {{ block.settings.category_title }}
+            </a>
+          {% endfor %}
+        </div>
+        <div class="headingArea center">
+            <h2 class="collection-headline">
+            {{ section.settings.headline }}
+            </h2>
+        </div>
+      </div>
+    </div>
+    <div class="coll-banner-img">
+        <div class="middleImg desktop">
+            {{ section.settings.image
+                | image_url: width: section.settings.image.width
+                | image_tag: width: null, loading: 'lazy',
+                  alt: section.settings.image.alt
+            }}
+        </div>
+        <div class="middleImg mobile">
+            {{ section.settings.image_mob
+                | image_url: width: section.settings.image_mob.width
+                | image_tag: width: null, loading: 'lazy',
+                  alt: section.settings.image_mob.alt
+            }}
+        </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Collection Tab",
+  "class": "section coll-banner-main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "HEADLINE COLLECTIONS"
+    },
+    {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Category Image Desktop"
+    },
+    {  
+        "type": "image_picker",
+        "id": "image_mob",
+        "label": "Category Image Mobile"
+    } 
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_title",
+          "label": "Category Title",
+          "default": "Category 1"
+        },
+        {
+          "type": "url",
+          "id": "category_link",
+          "label": "Category Link"          
+        }        
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Collection Tab",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

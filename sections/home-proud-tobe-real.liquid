@@ -1,0 +1,91 @@
+<div class="home_proud_inr">
+    <div class="page-width">
+        <div class="proud_maininner">
+            <div class="proud-left">
+                 <div class="left-inner">
+                {% if section.settings.heading != blank %}
+                <h2 class="common-heading-64">{{section.settings.heading }}</h2>
+                    {% endif %}
+                    {% if section.settings.subheading != blank %}
+                    <h3>
+                        {{section.settings.subheading }}
+                    </h3>
+                    {% endif %}
+                    {% if section.settings.button_link != blank %}
+                    <div class="button-wrap">
+                        <a href="{{section.settings.button_link }}" class="button" style="background: {{ section.settings.button_bg }}; border-color: {{ section.settings.button_border_color }}; color: {{ section.settings.button_color }};">{{ section.settings.button_label }}{{ 'button-arrow.svg' | inline_asset_content }}</a>
+                    </div>
+                    {% endif %}
+                    </div>
+            </div>
+            <div class="proud-right">
+                {% if section.settings.image != blank %}
+                <div class="image">
+                    <img src="{{ section.settings.image | image_url}}" width="{{ section.settings.image.width }}" height="" alt="{{ section.settings.image.alt }}">
+                </div>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Home Proud To Be Real",
+  "class": "home_proud_main",
+  "tag": "section",
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Upload image"
+    },
+    {
+        "type": "inline_richtext",
+        "id": "heading",
+        "label": "Heading"
+    },
+    {
+        "type": "inline_richtext",
+        "id": "subheading",
+        "label": "Sub heading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+        "type": "color",
+        "id": "button_bg",
+        "label": "Button Background",
+        "default": "#FC2032"
+    },
+    {
+        "type": "color",
+        "id": "button_border_color",
+        "label": "Button Border Color",
+        "default": "#FC2032"
+    },
+    {
+        "type": "color",
+        "id": "button_color",
+        "label": "Button Text Color",
+        "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Proud To Be Real"
+    }
+  ]
+}
+{% endschema %}

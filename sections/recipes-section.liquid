@@ -1,0 +1,95 @@
+<div class="recipes-section">
+  <div class="page-width-full">
+   {% if section.settings.heading %}
+     <h2 class="recipes-heading">{{ section.settings.heading }}</h2>
+   {% endif %} 
+
+        <div class="recipes-slider">
+        {% for block in section.blocks %}
+        {% if block.settings.blog != blank %}
+            {% assign article = articles[block.settings.blog] %}
+            <div class="recipe-card">
+            {% if article.image %}
+                <a href="{{ article.url }}">
+                <img src="{{ article.image | image_url: width: article.image.width }}" alt="{{ article.title }}" width="" height="">
+                </a>
+            {% endif %}
+            <div class="recipe-content">
+                <h3>{{ article.title }}</h3>
+                {% comment %} {% if article.excerpt != blank %}
+                <p>{{ article.excerpt | strip_html | truncate: 120 }}</p>
+                {% endif %} {% endcomment %}
+                <a href="{{ article.url }}" class="btn">{{ section.settings.button_label }}</a>
+            </div>
+            </div>
+        {% endif %}
+        {% endfor %}
+        </div>
+         <div class="progressbar-container mobile">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="background-size:30% 100%;">
+          <span class="slider__label sr-only">0% completed</span>
+        </div>
+      </div>
+  </div>
+</div>
+
+{% comment %} <script>
+$(document).ready(function(){
+  $('.recipes-slider').slick({
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    infinite: true,
+    centerMode: true,       // ✅ center mode enabled
+    centerPadding: '100px',  // ✅ add padding on left & right (you can adjust px)
+    arrows: false,
+    dots: false,
+    responsive: [
+      { breakpoint: 1024, settings: { slidesToShow: 3, centerPadding: '40px' } },
+      { breakpoint: 768, settings: { slidesToShow: 2, centerPadding: '30px' } },
+      { breakpoint: 480, settings: { slidesToShow: 1, centerPadding: '20px' } }
+    ]
+  });
+});
+</script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "Recipes Section",
+  "tag": "section",
+  "class": "blogSec",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Lorem Ipsum, Endless Possibilities."
+    },
+        
+    {
+    "type": "text",
+    "id": "button_label",
+    "label": "Read More Text",
+    "default": "Learn more"
+}
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Recipe Card",
+      "settings": [
+        {
+          "type": "article",
+          "id": "blog",
+          "label": "Select Blog"
+        },           
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipes Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

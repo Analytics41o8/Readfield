@@ -159,14 +159,14 @@
   },
   "newsletter": {
     "label": "Your email",
-    "placeholder": "enter your email address",
+    "placeholder": "Enter your email address",
     "placeholder_2": "Your email address",
     "success": "Thanks for subscribing!",
     "error": "This email has been registered!",
     "button_label": "Submit",
     "button_label_2": "Sign me up",
     "start_now": "Start Now",
-    "dont_miss_out_this_sale": "don't miss out this sale"
+    "dont_miss_out_this_sale": "Don't miss out this sale"
   },
   "accessibility": {
     "skip_to_text": "Skip to content",
@@ -222,7 +222,7 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Buy Now",
+      "add_to_cart": "Add to cart",
       "adding_to_cart": "Adding to cart...",
       "add_all_to_cart": "Add all to cart",
       "adding_all_to_cart": "Adding all to cart...",
@@ -351,8 +351,8 @@
       },
       "view_full_details": "View full details",
       "step_by_step": {
-          "next": "Next step",
-          "previous": "Previous step"
+        "next": "Next step",
+        "previous": "Previous step"
       }
     },
     "modal": {
@@ -886,8 +886,8 @@
       "send_on_label": "Send on (optional)"
     }
   },
-  "popup":{
-    "promotion":{
+  "popup": {
+    "promotion": {
       "copy": "Copy",
       "success_message_copy": "Copied"
     }

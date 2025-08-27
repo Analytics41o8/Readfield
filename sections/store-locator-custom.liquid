@@ -1,0 +1,100 @@
+<div class="store-locator-custom">
+  <div class="page-width">
+    <div class="flex">
+      {% if section.settings.tag_img != blank %}
+      <div class="locator_badge">
+          <img src="{{ section.settings.tag_img | image_url }}" alt="{{ section.settings.tag_img.alt }}" width="{{ section.settings.tag_img.width }}" height="auto">
+      </div>
+      {% endif %}
+      <div class="store-locator-text">
+        {% if section.settings.subheading != blank %}
+          <h4 class="sub-heading ">{{ section.settings.subheading }}</h4>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="common-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.body_text != blank %}
+          <div class="desc">{{ section.settings.body_text }}</div>
+        {% endif %}
+
+        {% if section.settings.enable_btn == true and section.settings.button_label != blank %}
+          <a class="button btn-dark" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label }}
+            {{- 'button-arrow.svg' | inline_asset_content }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="store-locator-map">
+        {% if section.settings.map_image != blank %}
+          {{
+            section.settings.map_image
+            | image_url: width: section.settings.map_image.width
+            | image_tag: width: null, loading: 'lazy', alt: section.settings.map_image.alt
+          }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Store Locator Section",
+  "class": "store-lacator-custom",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "tag_img",
+      "label": "Badge image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "STORE"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "LOCATOR"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body Text"
+    },
+     {
+          "type": "checkbox",
+          "id": "enable_btn",
+          "label": "Enable Button",
+          "default": true
+        },
+    {
+      "type": "inline_richtext",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    },
+    {
+      "type": "image_picker",
+      "id": "map_image",
+      "label": "Map Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Locator Custom"
+    }
+  ]
+}
+{% endschema %}

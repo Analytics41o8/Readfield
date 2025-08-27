@@ -654,10 +654,10 @@
           "label__1": "Show GDPR cookie consent",
           "label__3": "Title",
           "label__4": "Content",
-          "label__5": "Privacy policy button label",
-          "label__7": "Privacy policy button link",
+          "label__5": "Privacy Policy button label",
+          "label__7": "Privacy Policy button link",
           "label__8": "Accept cookies button label",
-          "color_privacy_policy": "Privacy policy button color",
+          "color_privacy_policy": "Privacy Policy button color",
           "info__1": "[Learn more](https:\/\/help.shopify.com\/en\/manual\/your-account\/privacy\/cookies)",
           "info__2": "Example: https:\/\/policies.google.com"
         },

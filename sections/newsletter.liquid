@@ -1,4 +1,9 @@
-<link rel="stylesheet" href="{{ 'component-newsletter-section.css' | asset_url }}" media="print" onload="this.media='all'">
+<link
+  rel="stylesheet"
+  href="{{ 'component-newsletter-section.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
 <noscript>{{ 'component-newsletter-section.css' | asset_url | stylesheet_tag }}</noscript>
 {%- liquid
   assign mg_top_desktop = section.settings.mg_top_desktop | append: 'px'
@@ -13,8 +18,8 @@
   assign section_text_align = section.settings.section_text_align
   assign newsletter_bg_image = section.settings.newsletter_bg_image
   assign enable_parallax = section.settings.enable_parallax
-  
 -%}
+
 <style>
   {% if newsletter_bg_image != blank %}
     .newsletter-section{background: url({{ newsletter_bg_image | img_url: '1920x' }});background-repeat: round;}
@@ -39,9 +44,16 @@
   }
 </style>
 
-<div class="newsletter-section {% if enable_parallax %} enable_parallax{% endif %} section-block-{{section.id}}" id="newsletter-section-{{section.id}}" style="--footer-top-bg: {% if section.settings.background_gradient != blank %}{{ section.settings.background_gradient }}{% elsif section.settings.background != blank %}{{ section.settings.background }}{% endif %}">
+<div
+  class="newsletter-section {% if enable_parallax %} enable_parallax{% endif %} section-block-{{section.id}}"
+  id="newsletter-section-{{section.id}}"
+  style="--footer-top-bg: {% if section.settings.background_gradient != blank %}{{ section.settings.background_gradient }}{% elsif section.settings.background != blank %}{{ section.settings.background }}{% endif %}"
+>
   <div class="{% if container == 'fullwidth' %}container-full{% elsif section.settings.container == '1670' %}container-1670{% elsif section.settings.container == '1570' %}container-1570{% elsif container == '1170' %}container-1170{% elsif container == '1770' %}container-1770{% else %}container{% endif %}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger{% if newsletter_bg_image != blank %} animate--fade-in{% else %} animate--slide-in{% endif %}{% endif %}">
-    <animate-element class="section-content-wrapper{% if section.settings.section_item_distance == 0 %} empty_gap{% endif %}{% if section.settings.enable_social_media_below %} enable_social_media_below{% endif %}{% if enable_parallax %} enable_parallax{% endif %}" style="--justify-content: {{ section.settings.justify_section_content }}; --grid-gap-style: {{ section.settings.section_item_distance | append: 'px' }}">
+    <animate-element
+      class="section-content-wrapper{% if section.settings.section_item_distance == 0 %} empty_gap{% endif %}{% if section.settings.enable_social_media_below %} enable_social_media_below{% endif %}{% if enable_parallax %} enable_parallax{% endif %}"
+      style="--justify-content: {{ section.settings.justify_section_content }}; --grid-gap-style: {{ section.settings.section_item_distance | append: 'px' }}"
+    >
       {%- for block in section.blocks -%}
         {%- if block.type == 'newsletter' -%}
           {% liquid
@@ -57,13 +69,13 @@
             assign section_title_font_size_mb = block.settings.section_title_font_size_mb | append: 'px'
             assign section_title_color = block.settings.section_title_color
             assign section_title_font_weight = block.settings.section_title_font_weight
-            
+
             assign section_subtitle = block.settings.section_subtitle
             assign section_subtitle_font_size = block.settings.section_subtitle_font_size | append: 'px'
             assign section_subtitle_font_size_mb = block.settings.section_subtitle_font_size_mb | append: 'px'
             assign section_subtitle_color = block.settings.section_subtitle_color
             assign section_subtitle_font_weight = block.settings.section_subtitle_font_weight
-            
+
             assign show_between_input_button = block.settings.show_between_input_button
             assign section_description = block.settings.section_description
             assign section_description_font_size = block.settings.section_description_font_size | append: 'px'
@@ -98,51 +110,129 @@
             assign show_box_shadow_input = block.settings.show_box_shadow_input
             assign shadow_color_input = block.settings.shadow_color_input
           %}
-          <div class="section-content{% unless show_input_field %} no-input{% endunless %} text-{{ section_text_align }} flex-direction-{{ block.settings.newsletter_content_direction }}" style="--newsletter_form_justify_content: {{block.settings.newsletter_form_justify_content}};--spacing_tb: {{ block.settings.spacing_tb }}px">
-            {% if block.settings.custom_width and block.settings.newsletter_content_direction == 'column' %} 
+          <div
+            class="section-content{% unless show_input_field %} no-input{% endunless %} text-{{ section_text_align }} flex-direction-{{ block.settings.newsletter_content_direction }}"
+            style="--newsletter_form_justify_content: {{block.settings.newsletter_form_justify_content}};--spacing_tb: {{ block.settings.spacing_tb }}px"
+          >
+            {% if block.settings.custom_width and block.settings.newsletter_content_direction == 'column' %}
               <div class="custom-width" style="width: 100%;max-width: {{ block.settings.width }};">
             {% endif %}
             {%- if section_subtitle != blank -%}
               <div class="title-wrapper">
             {%- endif -%}
-              {%- if section_title != blank -%}
-                <h3 class="title text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}" style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 1;{% endif %}--title-font-size: {{ section_title_font_size }};--title-font-size-mb: {{ section_title_font_size_mb }};--title-font-weight: {{ section_title_font_weight }};--title-color: {% if section_title_color != blank %}{{ section_title_color }}{% endif %};--title-margin-bottom: {{ block.settings.mg_bottom_title | append: 'px' }};--title-margin-bottom-mb: {{ block.settings.mg_bottom_title_mb | append: 'px' }};--title-text-transform: {{ block.settings.section_title_text_transform }};--title-font-style: {{ block.settings.section_title_font_style }}"><span class="text">{{ section_title }}</span></h3>
-              {%- endif -%}
+            {%- if section_title != blank -%}
+              <h3
+                class="title text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
+                style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 1;{% endif %}--title-font-size: {{ section_title_font_size }};--title-font-size-mb: {{ section_title_font_size_mb }};--title-font-weight: {{ section_title_font_weight }};--title-color: {% if section_title_color != blank %}{{ section_title_color }}{% endif %};--title-margin-bottom: {{ block.settings.mg_bottom_title | append: 'px' }};--title-margin-bottom-mb: {{ block.settings.mg_bottom_title_mb | append: 'px' }};--title-text-transform: {{ block.settings.section_title_text_transform }};--title-font-style: {{ block.settings.section_title_font_style }}"
+              >
+                <span class="text">{{ section_title }}</span>
+              </h3>
+            {%- endif -%}
             {%- if section_subtitle != blank -%}
-              <div class="subtitle text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}" style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 1;{% endif %}--subtitle-font-size: {{ section_subtitle_font_size }};--subtitle-font-size-mb: {{ section_subtitle_font_size_mb }};--subtitle-font-weight: {{ section_subtitle_font_weight }};--subtitle-color: {% if section_subtitle_color != blank %}{{ section_subtitle_color }}{% endif %};--subtitle-margin-bottom: {{ block.settings.mg_bottom_subtitle | append: 'px' }};--subtitle-margin-bottom-mb: {{ block.settings.mg_bottom_subtitle_mb | append: 'px' }};--subtitle-text-transform: {{ block.settings.section_subtitle_text_transform }};--subtitle-font-style: {{ block.settings.section_subtitle_font_style }}"><span class="text">{{ section_subtitle }}</span></div>
+              <div
+                class="subtitle text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
+                style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 1;{% endif %}--subtitle-font-size: {{ section_subtitle_font_size }};--subtitle-font-size-mb: {{ section_subtitle_font_size_mb }};--subtitle-font-weight: {{ section_subtitle_font_weight }};--subtitle-color: {% if section_subtitle_color != blank %}{{ section_subtitle_color }}{% endif %};--subtitle-margin-bottom: {{ block.settings.mg_bottom_subtitle | append: 'px' }};--subtitle-margin-bottom-mb: {{ block.settings.mg_bottom_subtitle_mb | append: 'px' }};--subtitle-text-transform: {{ block.settings.section_subtitle_text_transform }};--subtitle-font-style: {{ block.settings.section_subtitle_font_style }}"
+              >
+                <span class="text">{{ section_subtitle }}</span>
+              </div>
               </div>
             {%- endif -%}
             {%- if section_description != blank and show_between_input_button == false -%}
-              <div class="description text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}" style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--description-font-size: {{ section_description_font_size }};--description-font-size-mb: {{ section_description_font_size_mb }};--description-color: {% if section_description_color != blank %}{{ section_description_color }}{% endif %};--description-font-weight: {{ section_description_font_weight }};--description-margin-bottom: {{ block.settings.margin_bottom_des | append: 'px' }};">{{ section_description }}</div>
+              <div
+                class="description text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
+                style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--description-font-size: {{ section_description_font_size }};--description-font-size-mb: {{ section_description_font_size_mb }};--description-color: {% if section_description_color != blank %}{{ section_description_color }}{% endif %};--description-font-weight: {{ section_description_font_weight }};--description-margin-bottom: {{ block.settings.margin_bottom_des | append: 'px' }};"
+              >
+                {{ section_description }}
+              </div>
             {%- endif -%}
-            <div class="section-form-wrapper text-{{ section_text_align }} width-behavior-{{ block.settings.input_width_behavior }}{% if input_style == 'style_2' %} input_style_2{% endif %}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"{% if settings.banner_animation == 'effect_fade_up' %} style="--animation-order: 3;"{% endif %}>
+            <div
+              class="section-form-wrapper text-{{ section_text_align }} width-behavior-{{ block.settings.input_width_behavior }}{% if input_style == 'style_2' %} input_style_2{% endif %}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.banner_animation == 'effect_fade_up' %}
+                style="--animation-order: 3;"
+              {% endif %}
+            >
               <newsletter-form class="newsletter-section-form newsletter-section-block">
                 {%- form 'customer', id: 'NewsletterSection', class: 'newsletter-block newsletter-form' -%}
                   <input type="hidden" name="contact[tags]" value="newsletter">
-                  <div class="newsletter-form__field-wrapper" style="--placeholder-color: {% if input_placeholder_color != blank %}{{ input_placeholder_color }}{% endif %};--input-background: {% if input_background_color != blank %}{{ input_background_color }}{% endif %};--input-border-color: {% if input_border_color != blank %}{{ input_border_color }}{% endif %};--form-gap: {{ form_gap }};--input-max-width: {{ block.settings.input_width | append: 'px' }};--input-max-width-number: {{ block.settings.input_width }};--input-text-font-size: {{ block.settings.input_text_font_size |append: 'px' }};--input-border-radius: {{ block.settings.input_border_radius | append: 'px' }}">
+                  <div
+                    class="newsletter-form__field-wrapper"
+                    style="--placeholder-color: {% if input_placeholder_color != blank %}{{ input_placeholder_color }}{% endif %};--input-background: {% if input_background_color != blank %}{{ input_background_color }}{% endif %};--input-border-color: {% if input_border_color != blank %}{{ input_border_color }}{% endif %};--form-gap: {{ form_gap }};--input-max-width: {{ block.settings.input_width | append: 'px' }};--input-max-width-number: {{ block.settings.input_width }};--input-text-font-size: {{ block.settings.input_text_font_size |append: 'px' }};--input-border-radius: {{ block.settings.input_border_radius | append: 'px' }}"
+                  >
                     {%- if show_input_field -%}
                       <div class="field">
-                        <label class="field__label hiddenLabels" for="NewsletterForm--{{ section.id }}">{{ 'newsletter.label' | t }}</label>
-                        <input {% if show_box_shadow_input %}style="box-shadow: 0 4px 8px 0 rgba({{ shadow_color_input.red }},{{ shadow_color_input.green }},{{ shadow_color_input.blue }}, 0.15)!important;" {% endif %}id="NewsletterForm--{{ section.id }}" type="email" name="contact[email]" class="field__input form-input-placeholder" value="{{ form.email }}" aria-required="true" autocorrect="off" autocapitalize="off" autocomplete="email"{% if form.errors %} autofocus aria-invalid="true" aria-describedby="ContactFooter-error"{% elsif form.posted_successfully? %} aria-describedby="ContactFooter-success" {% endif %} placeholder="{{ input_placeholder }}" required="required">
-                        <div class="effect_placeholder"><span class="input_placeholder" style="font-size: var(--input-text-font-size, var(--font-body-size));{% if input_style == 'style_2' %}font-weight: 700;{% endif %}">{{ input_placeholder }}</span></div>
+                        <label class="field__label hiddenLabels" for="NewsletterForm--{{ section.id }}">
+                          {{- 'newsletter.label' | t -}}
+                        </label>
+                        <input
+                          {% if show_box_shadow_input %}
+                            style="box-shadow: 0 4px 8px 0 rgba({{ shadow_color_input.red }},{{ shadow_color_input.green }},{{ shadow_color_input.blue }}, 0.15)!important;"
+                          {% endif -%}
+                          id="NewsletterForm--{{ section.id }}"
+                          type="email"
+                          name="contact[email]"
+                          class="field__input form-input-placeholder"
+                          value="{{ form.email }}"
+                          aria-required="true"
+                          autocorrect="off"
+                          autocapitalize="off"
+                          autocomplete="email"
+                          {% if form.errors %}
+                            autofocus aria-invalid="true" aria-describedby="ContactFooter-error"
+                          {% elsif form.posted_successfully? %}
+                            aria-describedby="ContactFooter-success"
+                          {% endif %}
+                          placeholder="{{ input_placeholder }}"
+                          required="required"
+                        >
+                        <div class="effect_placeholder">
+                          <span
+                            class="input_placeholder"
+                            style="font-size: var(--input-text-font-size, var(--font-body-size));{% if input_style == 'style_2' %}font-weight: 700;{% endif %}"
+                          >
+                            {{- input_placeholder -}}
+                          </span>
+                        </div>
                       </div>
                     {%- endif -%}
                     {%- if section_description != blank and show_between_input_button -%}
-                      <div class="description text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}" style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--description-font-size: {{ section_description_font_size }};--description-font-size-mb: {{ section_description_font_size_mb }};--description-color: {% if section_description_color != blank %}{{ section_description_color }}{% endif %};--description-font-weight: {{ section_description_font_weight }};--description-margin-bottom: {{ block.settings.margin_bottom_des | append: 'px' }};">{{ section_description }}</div>
+                      <div
+                        class="description text-{{ section_text_align }}{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
+                        style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--description-font-size: {{ section_description_font_size }};--description-font-size-mb: {{ section_description_font_size_mb }};--description-color: {% if section_description_color != blank %}{{ section_description_color }}{% endif %};--description-font-weight: {{ section_description_font_weight }};--description-margin-bottom: {{ block.settings.margin_bottom_des | append: 'px' }};"
+                      >
+                        {{ section_description }}
+                      </div>
                     {%- endif -%}
-                    <button {% unless show_input_field %}data-open-newsletter-popup{% endunless %} type="{% if show_input_field %}submit{% else %}button{% endif %}" class="button newsletter-form__button" name="commit" id="Subscribe-{{ section.id }}" aria-label="{{ 'newsletter.button_label' | t }}" style="--button-width: {{ button_width }};--button-font-size: {{ button_font_size }};--button-text-color: {% if button_text_color != blank %}{{ button_text_color }}{% endif %};--button-border-color: {% if button_border_color != blank %}{{ button_border_color }}{% endif %};--button-background: {% if button_gradient_color != blank %}{{ button_gradient_color }}{% elsif button_background_color != blank %}{{ button_background_color }}{% endif %};--button-text-color-hover: {% if button_text_color_hover != blank %}{{ button_text_color_hover }}{% endif %};--button-border-color-hover: {% if button_border_color_hover != blank %}{{ button_border_color_hover }}{% endif %};--button-background-hover: {% if button_gradient_color_hover != blank %}{{ button_gradient_color_hover }}{% elsif button_background_color_hover != blank %}{{ button_background_color_hover }}{% endif %};--button-text-transform: {{ button_text_transform }};--button-font-weight: {{ button_font_weight }};{% if show_box_shadow_button %}box-shadow: 0 4px 8px 0 rgba({{ shadow_color_button.red }},{{ shadow_color_button.green }},{{ shadow_color_button.blue }}, 0.15)!important;{% endif %};border-radius:{{ block.settings.button_border_radius }}px;">
+                    <button
+                      {% unless show_input_field %}
+                        data-open-newsletter-popup
+                      {% endunless %}
+                      type="{% if show_input_field %}submit{% else %}button{% endif %}"
+                      class="button newsletter-form__button"
+                      name="commit"
+                      id="Subscribe-{{ section.id }}"
+                      aria-label="{{ 'newsletter.button_label' | t }}"
+                      style="--button-width: {{ button_width }};--button-font-size: {{ button_font_size }};--button-text-color: {% if button_text_color != blank %}{{ button_text_color }}{% endif %};--button-border-color: {% if button_border_color != blank %}{{ button_border_color }}{% endif %};--button-background: {% if button_gradient_color != blank %}{{ button_gradient_color }}{% elsif button_background_color != blank %}{{ button_background_color }}{% endif %};--button-text-color-hover: {% if button_text_color_hover != blank %}{{ button_text_color_hover }}{% endif %};--button-border-color-hover: {% if button_border_color_hover != blank %}{{ button_border_color_hover }}{% endif %};--button-background-hover: {% if button_gradient_color_hover != blank %}{{ button_gradient_color_hover }}{% elsif button_background_color_hover != blank %}{{ button_background_color_hover }}{% endif %};--button-text-transform: {{ button_text_transform }};--button-font-weight: {{ button_font_weight }};{% if show_box_shadow_button %}box-shadow: 0 4px 8px 0 rgba({{ shadow_color_button.red }},{{ shadow_color_button.green }},{{ shadow_color_button.blue }}, 0.15)!important;{% endif %};border-radius:{{ block.settings.button_border_radius }}px;"
+                    >
                       {% if settings.enable_button_1_border_outside %}<span>{% endif %}
-                        {% if button_style == 'icon' %}
-                          <svg class="icon icon-fly" data-name="Layer 2" viewBox="0 0 311.13 316.39">   <g data-name="Layer 2">     <path d="M304.27,1.97c-4.3-2.54-9.48-2.63-13.86-.23L7.16,164.15c-4.77,2.67-7.5,7.7-7.13,13.16,.36,5.38,3.64,9.94,8.6,11.99l110.07,49.16,4.93,2.21v61.71c0,5.71,3.41,10.79,8.69,12.96,1.73,.71,3.54,1.05,5.33,1.05,3.67,0,7.26-1.45,9.95-4.19l41.58-42.25,76.72,34.27,.45,.19c1.64,.64,3.36,.95,5.07,.95,2.79,0,5.54-.83,7.91-2.44,3.65-2.5,5.9-6.56,6.08-10.96L311.08,14.94l.05-.92c0-5-2.57-9.5-6.86-12.05Zm-100.11,252.76l-54.57-24.37L288.4,42.99l-22.19,239.46-62.05-27.72Zm-60.53,33v-38.13l26.06,11.64-26.06,26.49ZM266.9,38.26L130.32,221.75,27.22,175.7,266.9,38.26Z"></path>   </g> </svg>
-                          {% comment %} new code {% endcomment %}
-                          <svg class="icon icon-fly" data-name="Layer 2" viewBox="0 0 311.13 316.39">   <g data-name="Layer 2">     <path d="M304.27,1.97c-4.3-2.54-9.48-2.63-13.86-.23L7.16,164.15c-4.77,2.67-7.5,7.7-7.13,13.16,.36,5.38,3.64,9.94,8.6,11.99l110.07,49.16,4.93,2.21v61.71c0,5.71,3.41,10.79,8.69,12.96,1.73,.71,3.54,1.05,5.33,1.05,3.67,0,7.26-1.45,9.95-4.19l41.58-42.25,76.72,34.27,.45,.19c1.64,.64,3.36,.95,5.07,.95,2.79,0,5.54-.83,7.91-2.44,3.65-2.5,5.9-6.56,6.08-10.96L311.08,14.94l.05-.92c0-5-2.57-9.5-6.86-12.05Zm-100.11,252.76l-54.57-24.37L288.4,42.99l-22.19,239.46-62.05-27.72Zm-60.53,33v-38.13l26.06,11.64-26.06,26.49ZM266.9,38.26L130.32,221.75,27.22,175.7,266.9,38.26Z"></path>   </g> </svg>
-                        {% else %}
-                          {{ button_text }}
-                        {% endif %}
-                      {% if settings.enable_button_1_border_outside %}</span>{% endif %}</button>
+                      {% if button_style == 'icon' %}
+                        <svg class="icon icon-fly" data-name="Layer 2" viewBox="0 0 311.13 316.39">
+                          <g data-name="Layer 2">     <path d="M304.27,1.97c-4.3-2.54-9.48-2.63-13.86-.23L7.16,164.15c-4.77,2.67-7.5,7.7-7.13,13.16,.36,5.38,3.64,9.94,8.6,11.99l110.07,49.16,4.93,2.21v61.71c0,5.71,3.41,10.79,8.69,12.96,1.73,.71,3.54,1.05,5.33,1.05,3.67,0,7.26-1.45,9.95-4.19l41.58-42.25,76.72,34.27,.45,.19c1.64,.64,3.36,.95,5.07,.95,2.79,0,5.54-.83,7.91-2.44,3.65-2.5,5.9-6.56,6.08-10.96L311.08,14.94l.05-.92c0-5-2.57-9.5-6.86-12.05Zm-100.11,252.76l-54.57-24.37L288.4,42.99l-22.19,239.46-62.05-27.72Zm-60.53,33v-38.13l26.06,11.64-26.06,26.49ZM266.9,38.26L130.32,221.75,27.22,175.7,266.9,38.26Z"></path>   </g>
+                        </svg>
+                        {% comment %} new code {% endcomment %}
+                        <svg class="icon icon-fly" data-name="Layer 2" viewBox="0 0 311.13 316.39">
+                          <g data-name="Layer 2">     <path d="M304.27,1.97c-4.3-2.54-9.48-2.63-13.86-.23L7.16,164.15c-4.77,2.67-7.5,7.7-7.13,13.16,.36,5.38,3.64,9.94,8.6,11.99l110.07,49.16,4.93,2.21v61.71c0,5.71,3.41,10.79,8.69,12.96,1.73,.71,3.54,1.05,5.33,1.05,3.67,0,7.26-1.45,9.95-4.19l41.58-42.25,76.72,34.27,.45,.19c1.64,.64,3.36,.95,5.07,.95,2.79,0,5.54-.83,7.91-2.44,3.65-2.5,5.9-6.56,6.08-10.96L311.08,14.94l.05-.92c0-5-2.57-9.5-6.86-12.05Zm-100.11,252.76l-54.57-24.37L288.4,42.99l-22.19,239.46-62.05-27.72Zm-60.53,33v-38.13l26.06,11.64-26.06,26.49ZM266.9,38.26L130.32,221.75,27.22,175.7,266.9,38.26Z"></path>   </g>
+                        </svg>
+                      {% else %}
+                        {{ button_text }}
+                      {% endif %}
+                      {% if settings.enable_button_1_border_outside %}</span>{% endif %}
+                    </button>
                   </div>
                   {%- if form.errors -%}
-                    <div class="newsletter-form__message newsletter-form__message--error form__message" id="ContactFooter-error">
+                    <div
+                      class="newsletter-form__message newsletter-form__message--error form__message"
+                      id="ContactFooter-error"
+                    >
                       {% render 'icon-error' -%}
                       {{- form.errors.translated_fields.email | capitalize }}
                       {{ form.errors.messages.email }}
@@ -211,39 +301,89 @@
                       });
                     </script>
                   {%- endif -%}
+                  {% if block.settings.show_consent_text == true %}
+                    <div
+                      class="newsletter-consent"
+                      style="
+                        --consent-text-font-size: {{ block.settings.consent_text_font_size |append: 'px' }};
+                        --consent-text-color: {{ block.settings.consent_text_color  }};
+                      "
+                    >
+                      <input type="checkbox" id="consent" name="consent" required>
+                      <label for="consent">
+                        {{ block.settings.consent_text }}
+                      </label>
+                      
+                    </div>
+                  {% endif %}
                 {%- endform -%}
               </newsletter-form>
+              
             </div>
-            {% if block.settings.custom_width and block.settings.newsletter_content_direction == 'column' %} 
+            {% if block.settings.custom_width and block.settings.newsletter_content_direction == 'column' %}
               </div>
             {% endif %}
           </div>
-          {%- elsif block.type == 'banner' -%}
+        {%- elsif block.type == 'banner' -%}
           {%- liquid
-              assign banner_title = block.settings.banner_title
-              assign banner_button = block.settings.banner_button
-              assign banner_link = block.settings.banner_link
-              assign preview_img = block.settings.banner_image
-              assign title_margin_top = block.settings.title_margin_top
-              assign title_margin_bottom = block.settings.title_margin_bottom
-              assign banner_mg_left = block.settings.banner_mg_left
-              assign banner_mg_right = block.settings.banner_mg_right
-              assign width_mb = block.settings.width_mb
+            assign banner_title = block.settings.banner_title
+            assign banner_button = block.settings.banner_button
+            assign banner_link = block.settings.banner_link
+            assign preview_img = block.settings.banner_image
+            assign title_margin_top = block.settings.title_margin_top
+            assign title_margin_bottom = block.settings.title_margin_bottom
+            assign banner_mg_left = block.settings.banner_mg_left
+            assign banner_mg_right = block.settings.banner_mg_right
+            assign width_mb = block.settings.width_mb
           -%}
-          <div class="section-banner{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }} o-hidden{% endif %}" style="--title_margin_top: {{ title_margin_top }}px;--title_margin_bottom: {{ title_margin_bottom }}px;--banner_mg_left: {{ banner_mg_left }}px;--banner_mg_right: {{ banner_mg_right }}px;{% if width_mb != blank %}--max-width-mb: {{ width_mb }}%;{% endif %}">
+          <div
+            class="section-banner{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }} o-hidden{% endif %}"
+            style="--title_margin_top: {{ title_margin_top }}px;--title_margin_bottom: {{ title_margin_bottom }}px;--banner_mg_left: {{ banner_mg_left }}px;--banner_mg_right: {{ banner_mg_right }}px;{% if width_mb != blank %}--max-width-mb: {{ width_mb }}%;{% endif %}"
+          >
             {%- if preview_img != blank -%}
-              <a {% if banner_link == blank %} role="link" aria-disabled="true"{% else %} href="{{ banner_link }}"{% endif %} class="image adaptive_height image-zoom" style="padding-top: {% unless preview_img.presentation.focal_point == '50.0% 50.0%' %}{{ 1 | divided_by: preview_img.aspect_ratio | times: 120 | append: '%' }}{% else %}{{ 1 | divided_by: preview_img.aspect_ratio | times: 100 | append: '%' }}{% endunless %}" title="{{ block.settings.banner_title | default: shop.name | escape  }}"><img {% render 'lazyload',preview_img: preview_img %}{% unless preview_img.presentation.focal_point == '50.0% 50.0%' %} style="object-position: {{ preview_img.presentation.focal_point }}"{% endunless %} /></a>
+              <a
+                {% if banner_link == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ banner_link }}"
+                {% endif %}
+                class="image adaptive_height image-zoom"
+                style="padding-top: {% unless preview_img.presentation.focal_point == '50.0% 50.0%' %}{{ 1 | divided_by: preview_img.aspect_ratio | times: 120 | append: '%' }}{% else %}{{ 1 | divided_by: preview_img.aspect_ratio | times: 100 | append: '%' }}{% endunless %}"
+                title="{{ block.settings.banner_title | default: shop.name | escape  }}"
+                ><img
+                  {% render 'lazyload', preview_img: preview_img -%}
+                  {% unless preview_img.presentation.focal_point == '50.0% 50.0%' %}
+                    style="object-position: {{ preview_img.presentation.focal_point }}"
+                  {% endunless %}
+              ></a>
             {%- endif -%}
             {%- if block.settings.banner_title != blank -%}
-              <h2 {% if settings.banner_animation == 'effect_fade_up' %}class="scroll-trigger animate--slide-in"{% endif %} style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--title-fontsize-style: {{ block.settings.banner_fontsize_title | append: 'px' }};--title-mb-fontsize-style: {{ block.settings.banner_fontsize_title_mb | append: 'px' }};--title-tb-fontsize-style: {% if block.settings.banner_fontsize_title > 50 %} {{ block.settings.banner_fontsize_title_mb | append: 'px' }}{% else %} {{ block.settings.banner_fontsize_title | append: 'px' }}{% endif %};--title-color-style: {{ block.settings.banner_color_title }}">{{ block.settings.banner_title | escape }}</h2>
+              <h2
+                {% if settings.banner_animation == 'effect_fade_up' %}
+                  class="scroll-trigger animate--slide-in"
+                {% endif %}
+                style="{% if settings.banner_animation == 'effect_fade_up' %}--animation-order: 2;{% endif %}--title-fontsize-style: {{ block.settings.banner_fontsize_title | append: 'px' }};--title-mb-fontsize-style: {{ block.settings.banner_fontsize_title_mb | append: 'px' }};--title-tb-fontsize-style: {% if block.settings.banner_fontsize_title > 50 %} {{ block.settings.banner_fontsize_title_mb | append: 'px' }}{% else %} {{ block.settings.banner_fontsize_title | append: 'px' }}{% endif %};--title-color-style: {{ block.settings.banner_color_title }}"
+              >
+                {{ block.settings.banner_title | escape }}
+              </h2>
             {%- endif -%}
             {%- if block.settings.banner_button != blank -%}
               {% if settings.banner_animation == 'effect_fade_up' %}
-              <div class="scroll-trigger animate--slide-in" style="--animation-order: 3;">
+                <div class="scroll-trigger animate--slide-in" style="--animation-order: 3;">
               {% endif %}
-                <a class="button"{% if block.settings.banner_link == blank %} role="link" aria-disabled="true"{% else %} href="{{ block.settings.banner_link }}"{% endif %} title="{{ block.settings.banner_button }}" style="--button-fontsize-style: {{ block.settings.banner_fontsize_button | append: 'px' }};--button-color-style: {{ block.settings.banner_color_button }}"><span>{{ block.settings.banner_button }}</span></a>
+              <a
+                class="button"
+                {% if block.settings.banner_link == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.banner_link }}"
+                {% endif %}
+                title="{{ block.settings.banner_button }}"
+                style="--button-fontsize-style: {{ block.settings.banner_fontsize_button | append: 'px' }};--button-color-style: {{ block.settings.banner_color_button }}"
+                ><span>{{ block.settings.banner_button }}</span></a
+              >
               {% if settings.banner_animation == 'effect_fade_up' %}
-              </div>
+                </div>
               {% endif %}
             {%- endif -%}
           </div>
@@ -259,35 +399,38 @@
     constructor() {
       super();
     }
-  
+
     connectedCallback() {
       this.init();
     }
-  
+
     init() {
-      const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            this.setAttribute('loaded', true);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {rootMargin: `-100px 0px`});
-  
+      const observer = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.setAttribute('loaded', true);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: `-100px 0px` }
+      );
+
       observer.observe(this);
     }
   }
   customElements.define('animate-element', AnimateElement);
 
-  document.querySelectorAll('[data-open-newsletter-popup]').forEach(button => {
+  document.querySelectorAll('[data-open-newsletter-popup]').forEach((button) => {
     button.addEventListener('click', (e) => {
       e.preventDefault();
-      document.body.classList.add("newsletter-show");
+      document.body.classList.add('newsletter-show');
       setTimeout(() => {
-        document.body.classList.add("show-newsletter-image");
+        document.body.classList.add('show-newsletter-image');
       }, 700);
-    })
-  })
+    });
+  });
 </script>
 {% schema %}
 {
@@ -345,14 +488,14 @@
           ]
         },
         {
-            "type": "range",
-            "id": "spacing_tb",
-            "label": "t:settings_schema.typography.settings.typography.item_padding_top_bottom",
-            "min": 0,
-            "max": 100,
-            "step": 1,
-            "unit": "t:sections.layout.fontsize.fontsize_title.unit",
-            "default": 75
+          "type": "range",
+          "id": "spacing_tb",
+          "label": "t:settings_schema.typography.settings.typography.item_padding_top_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "t:sections.layout.fontsize.fontsize_title.unit",
+          "default": 75
         },
         {
           "type": "checkbox",
@@ -363,11 +506,11 @@
         {
           "type": "text",
           "id": "width",
-          "label" : "t:sections.rich-text.blocks.button.settings.width_info"
+          "label": "t:sections.rich-text.blocks.button.settings.width_info"
         },
         {
-            "type": "header",
-            "content": "t:settings_schema.newsletter_popup.settings.general.label__6"
+          "type": "header",
+          "content": "t:settings_schema.newsletter_popup.settings.general.label__6"
         },
         {
           "type": "text",
@@ -504,8 +647,8 @@
           "default": 12
         },
         {
-            "type": "header",
-            "content": "t:sections.image-banner.blocks.image.settings.content.label__14"
+          "type": "header",
+          "content": "t:sections.image-banner.blocks.image.settings.content.label__14"
         },
         {
           "type": "text",
@@ -635,8 +778,8 @@
           "default": 0
         },
         {
-            "type": "header",
-            "content": "t:sections.image-banner.blocks.image.settings.content.label__2"
+          "type": "header",
+          "content": "t:sections.image-banner.blocks.image.settings.content.label__2"
         },
         {
           "type": "checkbox",
@@ -718,8 +861,8 @@
           "default": 45
         },
         {
-            "type": "header",
-            "content": "t:settings_schema.typography.settings.typography.button"
+          "type": "header",
+          "content": "t:settings_schema.typography.settings.typography.button"
         },
         {
           "type": "select",
@@ -887,8 +1030,8 @@
           "label": "t:settings_schema.typography.settings.type_button_font.bg_box_shadow"
         },
         {
-            "type": "header",
-            "content": "t:settings_schema.typography.settings.typography.input"
+          "type": "header",
+          "content": "t:settings_schema.typography.settings.typography.input"
         },
         {
           "type": "checkbox",
@@ -902,14 +1045,15 @@
           "label": "t:settings_schema.typography.settings.typography.newsletter_form_style",
           "default": "style_1",
           "options": [
-          {
+            {
               "value": "style_1",
               "label": "t:settings_schema.typography.settings.typography.style_1"
-          },
-          {
+            },
+            {
               "value": "style_2",
               "label": "t:settings_schema.typography.settings.typography.style_2"
-          }]
+            }
+          ]
         },
         {
           "type": "text",
@@ -1001,6 +1145,37 @@
           "id": "shadow_color_input",
           "default": "transparent",
           "label": "t:settings_schema.typography.settings.type_button_font.bg_box_shadow"
+        },
+        {
+          "type": "header",
+          "content": "Consent Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_consent_text",
+          "label": "Show Consent Text",
+          "default": true
+        },
+        {
+          "type": "inline_richtext",
+          "id": "consent_text",
+          "label": "Concent Text"
+        },
+        {
+          "type": "range",
+          "id": "consent_text_font_size",
+          "label": "Text Size",
+          "min": 10,
+          "max": 80,
+          "step": 1,
+          "default": 13,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "consent_text_color",
+          "label": "Consent Text Color",
+          "default": "#fff"
         }
       ]
     },
@@ -1010,9 +1185,9 @@
       "limit": 1,
       "settings": [
         {
-          "type" : "image_picker",
-          "id" : "banner_image",
-          "label" : "t:sections.header.settings.mega_menu.banner__img"
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "t:sections.header.settings.mega_menu.banner__img"
         },
         {
           "type": "text",
@@ -1046,10 +1221,10 @@
           "default": "Find a store"
         },
         {
-          "type" : "color",
-          "id" : "banner_color_title",
+          "type": "color",
+          "id": "banner_color_title",
           "label": "t:settings_schema.typography.settings.typography.title_color",
-          "default" : "#ffffff"
+          "default": "#ffffff"
         },
         {
           "type": "range",
@@ -1103,10 +1278,10 @@
           "label": "t:settings_schema.typography.settings.typography.button_link"
         },
         {
-          "type" : "color",
-          "id" : "banner_color_button",
+          "type": "color",
+          "id": "banner_color_button",
           "label": "t:settings_schema.typography.settings.typography.button_color",
-          "default" : "#ffffff"
+          "default": "#ffffff"
         },
         {
           "type": "range",
@@ -1243,15 +1418,15 @@
       "label": "t:settings_schema.colors.settings.colors_name.background_color_gradient"
     },
     {
-        "type" : "image_picker",
-        "id" : "newsletter_bg_image",
-        "label" : "t:settings_schema.colors.settings.colors_name.background_image"
+      "type": "image_picker",
+      "id": "newsletter_bg_image",
+      "label": "t:settings_schema.colors.settings.colors_name.background_image"
     },
     {
-        "type": "checkbox",
-        "id": "enable_parallax",
-        "label": "t:sections.main_contact.settings.label__3",
-        "default": true
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "t:sections.main_contact.settings.label__3",
+      "default": true
     },
     {
       "type": "header",
@@ -1391,9 +1566,9 @@
     {
       "name": "t:sections.newsletter.name",
       "blocks": [
-          {
-            "type": "newsletter"
-          }
+        {
+          "type": "newsletter"
+        }
       ]
     }
   ],

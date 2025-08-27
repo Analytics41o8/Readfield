@@ -1,0 +1,238 @@
+<div class="three-steps steps">
+  <div class="page-width">
+    <div class="steps-grid">
+      {% for block in section.blocks %}
+        <div class="step-item">
+          {% if block.settings.icon != blank %}
+            {{
+              block.settings.icon
+              | image_url: width: block.settings.icon.width
+              | image_tag: width: null, loading: 'lazy', alt: block.settings.icon.alt
+            }}
+          {% endif %}
+          <div class="content-block">
+            {% if block.settings.title != blank %}
+              <h3 class="steps-title center">{{ block.settings.title }}</h3>
+            {% endif %}
+
+            {% if block.settings.text != blank %}
+              <div class="block-desc">{{ block.settings.text }}</div>
+            {% endif %}
+
+            {% if block.settings.enable_read_more_btn == true and block.settings.link_label != blank %}
+              <a class="read-more" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="progressbar-container mobile">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="background-size:30% 100%;">
+        <span class="slider__label sr-only">0% completed</span>
+      </div>
+    </div>
+    </div>
+    
+    
+    
+
+    {% if section.settings.step_button_label != blank %}
+      <div class="steps-button center">
+        <a class="button btn-dark" href="{{ section.settings.step_button_link }}">
+          {{ section.settings.step_button_label -}}
+          {{- 'button-arrow.svg' | inline_asset_content }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+
+<div class="mission-section">
+  <div class="page-width">
+    <div class="mission-container">
+      {% if section.settings.subheading != blank %}
+        <h4 class="sub-heading center">{{ section.settings.subheading }}</h4>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="heading common-heading center">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.body_text != blank %}
+        <div class="description">{{ section.settings.body_text }}</div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <div class="mission-button center">
+          <a class="button btn-light" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label -}}
+            {{- 'button-arrow.svg' | inline_asset_content }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<style>
+    .our-mission .three-steps .steps-grid{
+    display:block;
+}
+</style>
+
+<script>
+$(document).ready(function() {
+  var $slider = $('.steps-grid');
+  var $progressBar = $('.three-steps .progress');
+  var $progressBarLabel = $('.three-steps .slider__label');
+  
+  $slider.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
+      var slidesToShow = slick.options.slidesToShow;
+      if (typeof slidesToShow === 'string') {
+        slidesToShow = parseFloat(slidesToShow);
+      }
+      var totalSlides = Math.max(1, slick.slideCount - Math.floor(slidesToShow));
+      var calc = Math.min(100, (nextSlide / totalSlides) * 100);
+      $progressBar
+        .css('background-size', calc + '% 100%')
+        .attr('aria-valuenow', calc);
+      $progressBarLabel.text(Math.round(calc) + '% completed');
+    });
+  
+  $slider.slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    arrows: false,
+    speed: 400,
+    infinite: false, 
+    centerMode: false, 
+    variableWidth: false,
+    responsive: [
+      {
+        breakpoint: 992,
+        settings: {
+          slidesToShow: 2,
+          centerMode: false,
+          centerPadding: '0'
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          centerMode: true,
+          centerPadding: '70px',
+          initialSlide: 1
+        }
+      },
+      {
+        breakpoint: 376,
+        settings: {
+          slidesToShow: 1,
+          centerMode: true,
+          centerPadding: '35px'
+        }
+      }
+    ]
+  });  
+});
+</script>
+
+{% schema %}
+{
+  "name": "Our Mission",
+  "class": "our-mission",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Steps Section"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step_button_label",
+      "label": "Button Label",
+      "default": "Build your box "
+    },
+    {
+      "type": "url",
+      "id": "step_button_link",
+      "label": "Button Link",
+      "default": "/"
+    },
+    {
+      "type": "header",
+      "content": "Our Mission Section"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_read_more_btn",
+          "label": "Enable Read More Button",
+          "default": false
+        },
+        {
+          "type": "inline_richtext",
+          "id": "link_label",
+          "label": "Link Label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Index Steps"
+    }
+  ]
+}
+{% endschema %}

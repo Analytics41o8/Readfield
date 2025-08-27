@@ -10,7 +10,7 @@
 {% assign product_page_layout = settings.product_page_layout %}
 
 {% if product_page_layout == "default" %}
-    {% render 'product-page' %}
+      {% render 'product-page', block: section.blocks %}
 {% elsif product_page_layout == "full_width" %}
     {% render 'product-page-full-width' %}
 {% elsif product_page_layout == "full_width_2" %}
@@ -28,6 +28,24 @@
 {% elsif product_page_layout == "step_by_step" %}
     {% render 'product-page-step-by-step' %}
 {% endif %}
+
+
+
+
+<script>
+document.querySelectorAll(".pdpacc .accordion-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const item = header.parentElement;
+        item.classList.toggle("active");
+
+        // Close others (optional: remove if you want multiple open)
+        document.querySelectorAll(".pdpacc .accordion-item").forEach(i => {
+          if (i !== item) i.classList.remove("active");
+        });
+      });
+    });
+
+</script>
 
 {% schema %}
 {
@@ -72,6 +90,12 @@
             "type": "checkbox",
             "id": "show_sticky_info",
             "label": "t:sections.main-product.settings.general.label__1",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_breadcrumbs",
+            "label": "Show breadcrumbs",
             "default": true
         },
         {
@@ -1542,6 +1566,86 @@
                     "default": 18
                 }
             ]
+        },
+        {
+            "type": "icon_text",
+            "name": "Icon Text",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "text_icon1",
+                    "label": "Icon"                    
+                },
+                {
+                    "type": "text",
+                    "id": "text1",
+                    "label": "Text",
+                    "default":"lorem ipsum"
+                },
+                  {
+                    "type": "image_picker",
+                    "id": "text_icon2",
+                    "label": "Icon"                    
+                },
+                {
+                    "type": "text",
+                    "id": "text2",
+                    "label": "Text",
+                    "default":"lorem ipsum"
+                },
+                   
+                  {
+                    "type": "image_picker",
+                    "id": "text_icon3",
+                    "label": "Icon"                    
+                },
+                {
+                    "type": "text",
+                    "id": "text3",
+                    "label": "Text",
+                    "default":"lorem ipsum"
+                },
+                 {
+                    "type": "image_picker",
+                    "id": "text_icon4",
+                    "label": "Icon"                    
+                },
+                {
+                    "type": "text",
+                    "id": "text4",
+                    "label": "Text",
+                    "default":"lorem ipsum"
+                },                 
+                
+                
+            ]
+        },
+        {
+            "type": "accordion",
+            "name": "Accordion",
+            "limit": 1,
+            "settings": [     
+                    {
+                        "type": "text",
+                        "id": "tab_heading",
+                        "label": "WHAT'S IN THE BOX",
+                        "default":"WHAT'S IN THE BOX"
+                    },
+                    {
+                        "type": "text",
+                        "id": "tab_heading2",
+                        "label": "WHY YOU'LL LOVE IT",
+                        "default": "WHY YOU'LL LOVE IT"
+                    },
+                    {
+                        "type": "text",
+                        "id": "tab_heading3",
+                        "label": "Frequently Asked Questions",
+                        "default":"Frequently Asked Questions"
+                    },                    
+
+               ]
         },
         {
             "type": "price",

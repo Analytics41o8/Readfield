@@ -33,7 +33,7 @@
         {% render 'variable' %}
         {% render 'global-style' %}
         {% render 'global-script' %}
-
+         <link rel="stylesheet" type="text/css" href="{{ 'slick.css' | asset_url }}"/>
         <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 
         {%- liquid
@@ -140,7 +140,9 @@
         {%- if settings.use_custom_js -%}
             {{ 'custom.js' | asset_url | script_tag }}
         {%- endif -%}
-
+        <script type="text/javascript" src="{{ 'jquery.js' | asset_url }}" defer ></script>
+        <script type="text/javascript" src="{{ 'slick.min.js' | asset_url }}" defer ></script>
+        <script type="text/javascript" src="{{ 'webdev.js' | asset_url }}" defer ></script>
         <div class="background-overlay">
             {%- if settings.show_effect_close -%}
             <div class="background-cursor-wrapper">

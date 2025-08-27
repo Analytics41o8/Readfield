@@ -1,0 +1,123 @@
+<div class="bundle-save">
+   
+  <div class="page-width">
+     <div class="lfttg">
+        <img src="{{ section.settings.left_tag | image_url: width:section.settings.left_tag .width }}" alt="{{ section.settings.left_tag.alt }}" width="" height="" />
+     </div>
+    <div class="bundle-wrapper">
+      <div class="bundle-left">
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.subheading }}</p>
+        <a href="{{ section.settings.button_link }}" class="btn button btn-green">{{ section.settings.button_label }} {{ 'button-arrow.svg' | inline_asset_content }}</a>
+      </div>
+      <div class="bundle-right">
+        <div class="bundle-slider">
+          {% for product in collections[section.settings.collection].products %}
+            <div class="slider-item">
+                <div class="bundle--item">
+                <div class="product{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"{% if settings.banner_animation == 'effect_fade_up' %} data-cascade style="--animation-order: {{ forloop.index }};"{% endif %}>
+                    {% if product.title != blank %} <h3>{{ product.title }}</h3> {% endif %}
+                        {% render 'product-grid-layout',
+                            product_card_product: product,
+                            complementary_product_button_atc: true,
+                            serial: forloop.index,
+                            sectionId: section.id,
+                            show_list: true,
+                            loading: true
+                        %}
+                    </div>
+                </div>
+            </div>          
+                
+          {% endfor %}
+        </div>
+        <div class="progress" style="--background-width:25%" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <span class="slider__label sr-only"></span>
+        </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+{% comment %} 
+<script>
+$(document).ready(function() {
+  var $slider = $('.bundle-slider');
+  var $progressBar = $('.bundle-right .progress');
+  var $progressBarLabel = $( '.bundle-right .slider__label' );
+  
+  $slider.on('beforeChange', function(event, slick, currentSlide, nextSlide) {   
+     var totalSlides = slick.slideCount - slick.options.slidesToShow; // total moves possible
+    var calc = (nextSlide / totalSlides) * 100;
+    
+    $progressBar
+      .css('--background-width', calc + '%')
+      .attr('aria-valuenow', calc );
+    
+    $progressBarLabel.text( calc + '% completed' );
+  });
+  
+  $slider.slick({
+    slidesToShow: 2.5,
+    slidesToScroll: 1,
+    arrows: false,
+    speed: 400,
+    infinite: false, 
+    centerMode: false, 
+    variableWidth: false,
+  }); 
+  
+  
+ const buttons = document.querySelectorAll(".bundle-right .card-action .product-form__submit");
+  buttons.forEach(function(btn) {
+    btn.textContent = "Add";
+  });
+
+});
+
+</script> {% endcomment %}
+
+
+
+{% schema %}
+{
+  "name": "Testi section",
+  "class": "index_bundle_save brandAboutSec",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUNDLE & SAVE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Transparency you can trust. Quality you can taste. Delivered when you need it."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Subscribe"
+    },     
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_tag",
+      "label": "Left Tag"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testi section"
+    }
+  ]
+}
+{% endschema %}

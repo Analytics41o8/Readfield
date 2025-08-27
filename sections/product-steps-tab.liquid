@@ -1,0 +1,174 @@
+<div class="tabs-section">
+  <div class="tabs-header">
+    <button class="tab-btn " data-tab="tab1">{{ section.settings.tab1_title }}</button>
+    <button class="tab-btn active" data-tab="tab2">{{ section.settings.tab2_title }}</button>
+  </div>
+
+  <div class="tabs-content page-width">
+    <!-- Tab 1 -->
+
+    <div id="tab1" class="tab-pane ">
+      <div class="steps-slider tab1-slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab1_step' %}
+            <div class="step-box">
+              {% if block.settings.icon != blank %}
+                {{
+                  block.settings.icon
+                  | image_url: width: block.settings.icon.width
+                  | image_tag: width: null, loading: 'lazy', alt: block.settings.icon.alt
+                }}
+              {% endif %}
+              <div class="contBttm">
+              <h3>{{ block.settings.title }}</h3>
+              {{ block.settings.text }}
+              </div>
+              {% if block.settings.link_text != blank %}
+                <a href="{{ block.settings.link_url }}">{{ block.settings.link_text }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="progress-container-tab">
+        <div
+          class="progress-tab"
+          style="--background-width:0%"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="slider__label-tab sr-only">0% completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 (same idea) -->
+    <div id="tab2" class="tab-pane active">
+      <div class="steps-slider tab2-slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab2_step' %}
+            <div class="step-box">
+              {% if block.settings.icon != blank %}
+                {{
+                  block.settings.icon
+                  | image_url: width: block.settings.icon.width
+                  | image_tag: width: null, loading: 'lazy', alt: block.settings.icon.alt
+                }}
+              {% endif %}
+              <div class="contBttm">
+              <h3>{{ block.settings.title }}</h3>
+              {{ block.settings.text }}
+              </div>
+              {% if block.settings.link_text != blank %}
+                <a href="{{ block.settings.link_url }}">{{ block.settings.link_text }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="progress-container-tab">
+        <div
+          class="progress-tab"
+          style="--background-width:0%"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="slider__label-tab sr-only">0% completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript" src="{{ 'product-steps-tab.js' | asset_url }}" defer ></script>
+
+
+{% schema %}
+{
+  "name": "Tabs with Steps Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tab1_title",
+      "label": "Tab 1 Title",
+      "default": "Why Choose Readfield?"
+    },
+    {
+      "type": "text",
+      "id": "tab2_title",
+      "label": "Tab 2 Title",
+      "default": "How Readfield Works?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab1_step",
+      "name": "Tab 1 Step",
+      "settings": [
+        { 
+          "type": "image_picker", 
+          "id": "icon", 
+          "label": "Icon" 
+        },
+        { 
+          "type": "text", 
+          "id": "title", 
+          "label": "Title" 
+        },
+        { 
+          "type": "richtext", 
+          "id": "text", 
+          "label": "Description" 
+        },
+        { 
+          "type": "text", 
+          "id": "link_text", 
+          "label": "Link Text" 
+        },
+        {
+           "type": "url", 
+           "id": "link_url", 
+           "label": "Link URL" 
+          }
+      ]
+    },
+    {
+      "type": "tab2_step",
+      "name": "Tab 2 Step",
+      "settings": [
+        { 
+          "type": "image_picker", 
+          "id": "icon", "label": "Icon" },
+        { 
+          "type": "text", 
+          "id": "title", 
+          "label": "Title" 
+        },
+        { 
+          "type": "richtext", 
+          "id": "text", 
+          "label": "Description" 
+        },
+        { 
+          "type": "text", 
+          "id": "link_text", 
+          "label": "Link Text" 
+        },
+        { 
+          "type": "url", 
+          "id": "link_url", 
+          "label": "Link URL" 
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs with Steps Slider"
+    }
+  ]
+}
+{% endschema %}

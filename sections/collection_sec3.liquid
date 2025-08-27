@@ -1,0 +1,171 @@
+<div class="dual-banner">
+  <div class="page-width">
+    <div class="lftTagImg">
+      {% if section.settings.left_tag_img != blank %}
+        <img
+          src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}"
+          alt="{{ section.settings.left_tag_img.alt | escape }}"
+          width=""
+          height=""
+        >
+      {% endif %}
+    </div>
+
+    <div class="dual-banner__inner">
+      <!-- Left Slider -->
+      <div class="dual-banner__slider dektopView">
+        <div class="bundle-slider-left">
+          {% for block in section.blocks %}
+            {% if block.type == 'imageleft' %}
+              <div class="dual-banner__image">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    width=""
+                    height=""
+                  >
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Center Content -->
+      <div class="dual-banner__content">
+        {% if section.settings.subheading != blank %}
+          <p class="dual-banner__subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h1 class="dual-banner__heading">{{ section.settings.heading }}</h1>
+        {% endif %}
+        {% if section.settings.body != blank %}
+          <p class="dual-banner__body">{{ section.settings.body }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Right Slider -->
+      <div class="dual-banner__slider dektopView">
+        <div class="bundle-slider-right">
+          {% for block in section.blocks %}
+            {% if block.type == 'imageright' %}
+              <div class="dual-banner__image">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    width=""
+                    height=""
+                  >
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="rightTagImg">
+          {% if section.settings.right_tag_img != blank %}
+            <img
+              src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}"
+              alt="{{ section.settings.right_tag_img.alt | escape }}"
+              width=""
+              height=""
+            >
+          {% endif %}
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  <script>
+    $(document).ready(function(){
+      $('.bundle-slider-left').slick({
+        slidesToShow: 2.3,
+        slidesToScroll: 1,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        infinite: true
+      });
+      $('.bundle-slider-right').slick({
+        slidesToShow: 2.3,
+        slidesToScroll: 1,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        infinite: true
+      });
+    });
+  </script>
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "collection section3",
+  "tag": "section",
+  "class": "brndBanner col3Sec",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "OVER 20 YEARS BEING THE REAL DEAL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "HEADLINE"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text",
+      "default": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_tag_img",
+      "label": "Left tag Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_tag_img",
+      "label": "Right tag image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "imageleft",
+      "name": "Image Left",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "imageright",
+      "name": "Image Right",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "collection section3"
+    }
+  ]
+}
+{% endschema %}

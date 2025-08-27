@@ -1,0 +1,355 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "brand_story_banner_DtRKra": {
+      "type": "brand-story-banner",
+      "blocks": {
+        "imageleft_NAEm9U": {
+          "type": "imageleft",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageleft_dNhibn": {
+          "type": "imageleft",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageleft_kHABa6": {
+          "type": "imageleft",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageright_Prwtd6": {
+          "type": "imageright",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageright_pryaCT": {
+          "type": "imageright",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageright_k9tJ8T": {
+          "type": "imageright",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "imageright_A8Tazk": {
+          "type": "imageright",
+          "settings": {
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "imageleft_NAEm9U",
+        "imageleft_dNhibn",
+        "imageleft_kHABa6",
+        "imageright_Prwtd6",
+        "imageright_pryaCT",
+        "imageright_k9tJ8T",
+        "imageright_A8Tazk"
+      ],
+      "name": "brand story banner",
+      "settings": {
+        "subheading": "OVER 20 YEARS BEING THE REAL DEAL",
+        "heading": "HEADLINE",
+        "body": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+        "left_tag_img": "shopify://shop_images/Group_71.png",
+        "right_tag_img": "shopify://shop_images/Container.png"
+      }
+    },
+    "mission_section_DtQ8WT": {
+      "type": "mission_section",
+      "blocks": {
+        "row_BP6zkk": {
+          "type": "row",
+          "settings": {
+            "heading": "Mission lorem ipsum",
+            "description": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        },
+        "row_Dhtmwh": {
+          "type": "row",
+          "settings": {
+            "heading": "Mission lorem ipsum",
+            "description": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/Image_Wrapper.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_BP6zkk",
+        "row_Dhtmwh"
+      ],
+      "name": "mission Section",
+      "settings": {}
+    },
+    "faq_section_eBXKQB": {
+      "type": "faq_section",
+      "blocks": {
+        "faq_NrjqEc": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        },
+        "faq_eMXQxX": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum 2",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        },
+        "faq_RzyiWF": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum 3",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        },
+        "faq_6D4rhE": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum 4",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        },
+        "faq_fhBhLC": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum 5",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        },
+        "faq_kAeLk7": {
+          "type": "faq",
+          "settings": {
+            "question": "Question goes here",
+            "title": "mission lorem ipsum 6",
+            "answer": "Body copy in Causten Medium. Cras sit amet ligula in dolor mattis ultricies. Suspendisse finibus sed lorem fringilla laoreet. Maecenas tempor sed ex et",
+            "image": "shopify://shop_images/utc.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "faq_NrjqEc",
+        "faq_eMXQxX",
+        "faq_RzyiWF",
+        "faq_6D4rhE",
+        "faq_fhBhLC",
+        "faq_kAeLk7"
+      ],
+      "name": "FAQ Section",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "image": "shopify://shop_images/Hero_V5_b0cd1be3-6d87-4317-839c-1b12c5fb0b75.jpg"
+      }
+    },
+    "brand_count_section_cLY8fW": {
+      "type": "brand_count_section",
+      "blocks": {
+        "counter_aCA3fi": {
+          "type": "counter",
+          "settings": {
+            "number": "200",
+            "show_plus": true,
+            "label": "Lorem Ipsum"
+          }
+        },
+        "counter_ABWjCh": {
+          "type": "counter",
+          "settings": {
+            "number": "11",
+            "show_plus": false,
+            "label": "Lorem Ipsum"
+          }
+        },
+        "counter_4XxEAx": {
+          "type": "counter",
+          "settings": {
+            "number": "23",
+            "show_plus": false,
+            "label": "Lorem Ipsum"
+          }
+        },
+        "counter_TEi7FB": {
+          "type": "counter",
+          "settings": {
+            "number": "500",
+            "show_plus": true,
+            "label": "Lorem Ipsum"
+          }
+        }
+      },
+      "block_order": [
+        "counter_aCA3fi",
+        "counter_ABWjCh",
+        "counter_4XxEAx",
+        "counter_TEi7FB"
+      ],
+      "name": "Counter Section",
+      "settings": {
+        "heading": "PROUD TO BE THE REAL DEAL SINCE DAY ONE",
+        "subheading": "Lorem Ipsum about 1952"
+      }
+    },
+    "index_marque_ECMNqL": {
+      "type": "index-marque",
+      "blocks": {
+        "text_UebMJj": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_7V7iPi": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_qf74Re": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_VFFJHi": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_6FFdVD": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_36NqU4": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        },
+        "text_GyxR6H": {
+          "type": "text",
+          "settings": {
+            "text": "LOREM IPSUM ABT READFIELD"
+          }
+        }
+      },
+      "block_order": [
+        "text_UebMJj",
+        "text_7V7iPi",
+        "text_qf74Re",
+        "text_VFFJHi",
+        "text_6FFdVD",
+        "text_36NqU4",
+        "text_GyxR6H"
+      ],
+      "name": "Index Marquee Slider",
+      "settings": {}
+    },
+    "recipes_section_wJHjNK": {
+      "type": "recipes-section",
+      "blocks": {
+        "recipe_VJxYrn": {
+          "type": "recipe",
+          "settings": {
+            "blog": "news/delicious-meaty-recipe-title-5"
+          }
+        },
+        "recipe_TeptaE": {
+          "type": "recipe",
+          "settings": {
+            "blog": "news/delicious-meaty-recipe-title-5"
+          }
+        },
+        "recipe_AUTzGU": {
+          "type": "recipe",
+          "settings": {
+            "blog": "news/delicious-meaty-recipe-title-5"
+          }
+        },
+        "recipe_BTKDVN": {
+          "type": "recipe",
+          "settings": {
+            "blog": "news/delicious-meaty-recipe-title-5"
+          }
+        },
+        "recipe_GBwtzH": {
+          "type": "recipe",
+          "settings": {
+            "blog": "news/delicious-meaty-recipe-title-5"
+          }
+        }
+      },
+      "block_order": [
+        "recipe_VJxYrn",
+        "recipe_TeptaE",
+        "recipe_AUTzGU",
+        "recipe_BTKDVN",
+        "recipe_GBwtzH"
+      ],
+      "name": "Recipes Section",
+      "settings": {
+        "heading": "Lorem Ipsum, Endless Possibilities.",
+        "button_label": "Learn more"
+      }
+    },
+    "brand_product_section_YG39gb": {
+      "type": "brand_product_section",
+      "name": "Testi section",
+      "settings": {
+        "heading": "want to get <strong>a taste?</strong>",
+        "subheading": "Quality you can taste. Delivered when you need it.",
+        "button_label": "Subscribe",
+        "collection": "frontpage",
+        "left_tag": "shopify://shop_images/Icon_Container.png"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "brand_story_banner_DtRKra",
+    "mission_section_DtQ8WT",
+    "faq_section_eBXKQB",
+    "brand_count_section_cLY8fW",
+    "index_marque_ECMNqL",
+    "recipes_section_wJHjNK",
+    "brand_product_section_YG39gb"
+  ]
+}
