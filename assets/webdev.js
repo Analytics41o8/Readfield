@@ -42,7 +42,10 @@ let $progressBarLabel = $('.bundleProgg .slider__label');
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 1.3,
+          slidesToShow: 1,
+          centerMode: true,
+          centerPadding: '90px',
+          initialSlide: 1
         }
       },
       {
@@ -50,7 +53,7 @@ let $progressBarLabel = $('.bundleProgg .slider__label');
         settings: {
           slidesToShow: 1,
           centerMode: true,
-          centerPadding: '38px',
+          centerPadding: '50px',
           initialSlide: 1
         }
       }
@@ -279,7 +282,7 @@ colBundle();
         settings: {
           slidesToShow: 1,
           centerMode: true,
-          centerPadding: '38px',
+          centerPadding: '40px',
           initialSlide: 1
         }
       }
@@ -379,7 +382,7 @@ $('.product-thumb-slider').slick({
       breakpoint: 400,
       settings: {
         vertical: false,
-        slidesToShow: 2,
+        slidesToShow: 3,
       }
     }
     ]

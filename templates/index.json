@@ -129,6 +129,8 @@
       ],
       "name": "Index Steps",
       "settings": {
+        "badge_top": "shopify://shop_images/Love-Section.png",
+        "badge_btm": "shopify://shop_images/Jalapenos-Section.png",
         "step_button_label": "Build your box",
         "step_button_link": "/",
         "subheading": "OUR",

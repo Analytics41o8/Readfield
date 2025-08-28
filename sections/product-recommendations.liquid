@@ -313,6 +313,11 @@
                         <h3 class="title{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}">
                             <span class="text">{{ block_title | escape }}</span>
                         </h3>
+                         {% if section.settings.review_img %}
+                            <div class="imgex"> 
+                                <img src="{{ section.settings.review_img | image_url: width: section.settings.review_img.width }}" width="" height="" />
+                            </div>
+                        {% endif %}
                     </div>
                 {%- endif -%}
                 <{% if swipe %}product-slider-component{% else %}div{% endif %} class="halo-block-content {% if layout == 'scroll' %}is-scroll{% endif %}" {% if layout == 'scroll' %}data-drag-container{% endif %}>
@@ -469,6 +474,11 @@
     "name": "t:sections.product-recommendations.name",
     "class": "halo-product-block-sections",
     "settings": [
+        {
+            "type": "image_picker",
+            "id": "review_img",
+            "label": "Review Image"                
+        },
         {
             "type": "header",
             "content": "t:settings_schema.general.name"

@@ -527,29 +527,32 @@
           class="halo-productView-left productView-images clearfix{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--fade-in{% endif %}"
           data-image-gallery
         >
+          <div class="breadcrumb-pdtag">
             {% if section.settings.show_breadcrumbs == true %}
-          <div
-            class="productView-moreItem moreItem-breadcrumb "
-            style="
-              --spacing-top: {{ breadcrumb_mg_top_desktop | append: 'px' }};
-              --spacing-bottom: {{ breadcrumb_mg_bottom_desktop | append: 'px' }};
-              --spacing-top-mb: {{ breadcrumb_mg_top_mobile | append: 'px' }};
-              --spacing-bottom-mb: {{ breadcrumb_mg_bottom_mobile | append: 'px' }};
-              --breadcrumb-bg: {%- if breadcrumb_gradient != '' -%}{{ breadcrumb_gradient }}{%- else -%}{{ breadcrumb_bg }}{%- endif -%};
-              --breadcrumb-mb-bg: {% if breadcrumb_gradient_mb != blank and breadcrumb_gradient_mb != 'rgba(0,0,0,0)' %}{{ breadcrumb_gradient_mb }}{% elsif breadcrumb_bg_mb != blank and breadcrumb_bg_mb != 'rgba(0,0,0,0)' %}{{ breadcrumb_bg_mb }}{% else %}#fff{% endif %};
-            "
-          >
-            {% if breadcrumb_has_bg %}
-              <div class="breadcrumb-bg">
-            {% endif %}
-            <div class="{% if container == '1170' %}container-1170{% elsif container == '1770' %}container-1770{% elsif container == 'fullwidth'%}container-full{% else %}container{% endif %}">
-              {% render 'breadcrumb', alignment: breadcrumb_alignment %}
-            </div>
-            {% if breadcrumb_has_bg %}
+            <div
+              class="productView-moreItem moreItem-breadcrumb "
+              style="
+                --spacing-top: {{ breadcrumb_mg_top_desktop | append: 'px' }};
+                --spacing-bottom: {{ breadcrumb_mg_bottom_desktop | append: 'px' }};
+                --spacing-top-mb: {{ breadcrumb_mg_top_mobile | append: 'px' }};
+                --spacing-bottom-mb: {{ breadcrumb_mg_bottom_mobile | append: 'px' }};
+                --breadcrumb-bg: {%- if breadcrumb_gradient != '' -%}{{ breadcrumb_gradient }}{%- else -%}{{ breadcrumb_bg }}{%- endif -%};
+                --breadcrumb-mb-bg: {% if breadcrumb_gradient_mb != blank and breadcrumb_gradient_mb != 'rgba(0,0,0,0)' %}{{ breadcrumb_gradient_mb }}{% elsif breadcrumb_bg_mb != blank and breadcrumb_bg_mb != 'rgba(0,0,0,0)' %}{{ breadcrumb_bg_mb }}{% else %}#fff{% endif %};
+              "
+            >
+              {% if breadcrumb_has_bg %}
+                <div class="breadcrumb-bg">
+              {% endif %}
+              <div class="{% if container == '1170' %}container-1170{% elsif container == '1770' %}container-1770{% elsif container == 'fullwidth'%}container-full{% else %}container{% endif %}">
+                {% render 'breadcrumb', alignment: breadcrumb_alignment %}
               </div>
+              {% if breadcrumb_has_bg %}
+                </div>
+              {% endif %}
+            </div>
             {% endif %}
+             {% if product.metafields.custom.product_tag %} <span class="prdTag"> {{ product.metafields.custom.product_tag }} </span> {% endif %}
           </div>
-          {% endif %}
 
           {%- if main_image_show_custom_cursor -%}
             <div class="cursor-wrapper handleMouseLeave">
@@ -561,7 +564,7 @@
             </div>
           {%- endif -%}
           <div class="productView-images-wrapper" data-video-{{ video_layout }}>
-            {% if product.metafields.custom.product_tag %} <span class="prdTag"> {{ product.metafields.custom.product_tag }} </span> {% endif %}
+            
             {% render 'custom_pdp_slider' %}
 
             <div class="productView-image-wrapper">

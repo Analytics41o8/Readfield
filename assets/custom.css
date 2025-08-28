@@ -832,17 +832,38 @@ footer.footer .footer__content-top .container:before {
     padding: 6rem 0;
 }
 
-.our-mission .three-steps .steps-grid {
+/* .our-mission .three-steps .steps-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 4rem;
+} */
+.steps-grid-outer{
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     position: relative;
 }
+.steps-grid-outer .imgbadge{
+    position:absolute;
+    z-index:1;
+}
+.steps-grid-outer .badge_top{
+    top: -3rem;
+    left: -15rem;   
+    max-width: 186px;
+    width:100%;
+}
+.steps-grid-outer .badge_bottom {
+    bottom: -10rem;
+    right: -17rem;
+    max-width: 206px;
+    width: 100%;
+}
+.steps-grid-outer .badge_top img, .steps-grid-outer .badge_bottom img{
+    width:100%;
+}
 
-.our-mission .three-steps .steps-grid:before {
+/* .our-mission .three-steps .steps-grid:before {
     content: "";
     position: absolute;
     top: -3rem;
@@ -863,7 +884,7 @@ footer.footer .footer__content-top .container:before {
     height: 176px;
     background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/Jalapenos_Container.png?v=1755764390") no-repeat center / cover;
     pointer-events: none;
-}
+} */
 
 .our-mission .three-steps .steps-grid .step-item {
     padding: 0 2rem;
@@ -2175,13 +2196,32 @@ body:is(.template-product) .bundle-wrapper .bundle-right .bundle--item .product 
     margin: 0 -2rem;
 }
 
+.tabs-section .tabs-content {
+    position: relative;
+}
 .tabs-section .tab-pane {
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
 }
+.tabs-content .imgbadge{
+    position:absolute;
+    z-index:1;
+}
+.tabs-content .badge_top{
+    top: -12rem;
+    left: 0;
+    max-width: 186px;
+    width:100%;
+}
+.tabs-content .badge_bottom{
+    bottom: 0;
+    right: -20px;
+    max-width: 206px;   
+    width:100%;
+}
 
-.tabs-section .tabs-content:before {
+/* .tabs-section .tabs-content:before {
     content: "";
     position: absolute;
     top: -9rem;
@@ -2202,11 +2242,8 @@ body:is(.template-product) .bundle-wrapper .bundle-right .bundle--item .product 
     height: 176px;
     background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/Jalapenos_Container.png?v=1755764390") no-repeat center / cover;
     pointer-events: none;
-}
+} */
 
-.tabs-section .tabs-content {
-    position: relative;
-}
 
 .tabs-section .tab-pane .steps-slider .contBttm {
     border-radius: 10px;
@@ -2352,7 +2389,8 @@ body:is(.template-product) .proud_maininner {
     align-items: center;
 }
 
-.halo-recently-viewed-block-sections .container {
+.halo-recently-viewed-block-sections .container,
+.halo-recommendations-block .halo-block-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -2364,12 +2402,14 @@ body:is(.template-product) .proud_maininner {
     max-width: 100%;
 }
 
-.halo-recently-viewed-block-sections .imgex {
+.halo-recently-viewed-block-sections .imgex,
+.halo-recommendations-block .halo-block-header .imgex  {
     width: 100%;
     max-width: 25rem;
 }
 
-.halo-recently-viewed-block-sections .halo-block-header .title {
+.halo-recently-viewed-block-sections .halo-block-header .title,
+.halo-recommendations-block .halo-block-header .title{
     font-family: var(--Crostea-Font);
     font-weight: 400;
     line-height: 0.9;
@@ -2430,6 +2470,10 @@ body:is(.template-product) .proud_maininner {
 
 .recentlyViewed-row .slick-slide .product-item .card .card-information {
     padding: 0;
+}
+
+.recentlyViewed-row .slick-slide .product-item .card .card-information .button {
+    display: none;
 }
 
 .recentlyViewed-row .slick-slide .product-item .card .card-information .card__heading .card-title {
@@ -2529,12 +2573,13 @@ body:is(.template-product) .proud_maininner {
     display: none;
 }
 
-.productView-moreItem .breadcrumb a, .productView-moreItem .breadcrumb span {
+.productView-moreItem .breadcrumb a, 
+.productView-moreItem .breadcrumb span {
     font-family: var(--Inter-Font);
-    font-weight: 400;
-    font-size: 13.6719px;
-    line-height: 1.5;
-    color: #241F1C !important;
+    font-weight: 400 !important;
+    font-size: 13.6719px !important;
+    line-height: 1.2 !important;
+    color: #241f1c!important;
 }
 
 .productView-moreItem .breadcrumb a {
@@ -2562,15 +2607,29 @@ body:is(.template-product) .proud_maininner {
     height: 9px;
     margin-right: 10px;
 }
-
-.product-details .breadcrumb {
-    padding-top: 25px !important;
+.breadcrumb-pdtag {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    column-gap:20px;
+    row-gap:10px;
+    padding:24px 20px 10px 20px;
 }
-
+.halo-productView-left .container{
+    padding:0 !important;
+}
+.product-details .breadcrumb {
+    padding: 0 !important;
+    margin:0 !important;
+}
+.breadcrumb-pdtag .prdTag{
+    margin-left:auto;
+}
 .prdTag {
-    position: absolute;
+    /* position: absolute;
     top: 24px;
-    right: 41px;
+    right: 41px; */
     border: 1px solid var(--Readfield-Red);
     color: var(--Readfield-Red);
     display: block;
@@ -2583,6 +2642,103 @@ body:is(.template-product) .proud_maininner {
     letter-spacing: .7px;
     text-transform: uppercase;
 }
+
+.productView-moreItem.moreItem-breadcrumb{
+    margin:0;
+    -ms-flex:1;
+    flex:1;
+}
+ 
+.product-item .card .card-product .card-media:after {
+    display: none;
+}
+
+.product-item .card .card-product .card__badge {
+    display: none;
+}
+
+.product-item .card .card-product .card-action.has-compare {
+    display: none;
+}
+
+.product-item .card .card-product .card-compare {
+    display: none;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-media {
+    padding-bottom: 100% !important;
+    background: var(--Cream-Color);
+}
+
+.halo-recommendations-block .products-flex .product .card {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-information {
+    padding: 0;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-information .card-price {
+    display: none;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-information .product-form__submit {
+    display: none;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-action.has-compare {
+    display: block;
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 15px;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-media img {
+    padding: 32px;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-information .card-information__group.card-information__group-2 {
+    display: none;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-information .card-title {
+    font-family: var(--Causten-Font);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--white);
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-action.has-compare .button {
+    width: 100%;
+    background: var(--Green);
+    font-family: var(--Causten-Font);
+    font-weight: 700;
+    font-size: 17.4757px;
+    line-height: 1;
+    color: var(--Farm-Green);
+    letter-spacing: normal;
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-action.has-compare .button:hover {
+    background: var(--white);
+}
+
+.halo-recommendations-block .products-flex .product .card .card-product .card-action.has-compare .button:after {
+    content: "";
+    display: block;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='12' viewBox='0 0 14 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.0918 5.65661L1.76494 5.65661M13.0918 5.65661L8.23743 10.511M13.0918 5.65661L8.23743 0.802246' stroke='%23003614' stroke-width='1.61812' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 14px;
+    height: 12px;
+    margin-left: 10px;
+}
+
+
 /* PDP pages css end */
 
 /* collections page css start */
@@ -2876,6 +3032,105 @@ body:is(.template-product) .proud_maininner {
     z-index: 2;
 }
 /* collections page css end */
+
+/* defaults page css start */
+.shopify-policy__container {
+    max-width: var(--page-width);
+    padding: var(--cmn-gap) 15px;
+}
+
+.shopify-policy__container .shopify-policy__title h1 {
+    font-size: clamp(3rem, 4.444vw, 6.4rem);
+    line-height: 1;
+    color: var(--Fire-Red);
+}
+
+.shopify-policy__container .shopify-policy__body .rte h2, 
+.shopify-policy__container .shopify-policy__body .rte h3 {
+    font-size: clamp(2.5rem, 3.194vw, 4.6rem);
+    line-height: 1;
+    color: var(--Fire-Red);
+}
+
+.shopify-policy__container .shopify-policy__body .rte ul {
+    list-style: disc;
+    margin-bottom: 15px;
+}
+
+.shopify-policy__container .shopify-policy__body .rte ol {
+    list-style: decimal;
+    margin-bottom: 15px;
+}
+
+.shopify-policy__container .shopify-policy__body .rte ul li, 
+.shopify-policy__container .shopify-policy__body .rte ol li {
+    line-height: 1.3;
+}
+
+.shopify-policy__container .shopify-policy__body .rte ul li:not(:last-child),
+.shopify-policy__container .shopify-policy__body .rte ol li:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+.account-page .page-header {
+    font-size: clamp(3rem,4.444vw,6.4rem);
+    letter-spacing: normal;
+    font-family: var(--Crostea-Font);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--Brick-Red);
+}
+
+.account-page .halo-page-content .login-rowRight {
+    background: var(--Cream-Color);
+}
+
+.account-page .button {
+    background: var(--Fire-Red);
+    color: var(--white);
+}
+
+.account-page .button:hover {
+    background: var(--Green);
+    color: var(--white);
+}
+
+.account-page .account-action .count {
+    font-family: var(--Inter-Font);
+}
+
+.account-page .select__select {
+    border: 1px solid var(--black);
+}
+
+.contact-container .page-header {
+    font-size: clamp(3rem, 4.444vw, 6.4rem);
+    letter-spacing: normal;
+    font-weight: 400;
+    font-family: var(--Crostea-Font);
+    line-height: 1;
+}
+
+.contact-content-container .form-actions .button {
+    background: var(--Fire-Red);
+    color: var(--white);
+}
+
+.contact-content-container .form-actions .button:hover {
+    background: var(--Green);
+}
+
+/* defaults page css end */
+
+@media only screen and (min-width: 1921px) {
+    .home_knowbest.pdpKnows .page-width {
+        margin: 0 auto;
+        padding: 0 15px !important;
+    }
+    .customer-reviews .flxRow .reviews-left {
+        --page-width: 68.454vw;
+    }
+}
 
 @media only screen and (min-width: 768px) {
     .product-details .productView-top {

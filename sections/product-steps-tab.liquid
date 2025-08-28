@@ -5,9 +5,14 @@
   </div>
 
   <div class="tabs-content page-width">
+      {% if section.settings.badge_top != blank %}
+        <div class="imgbadge badge_top">
+          <img src="{{ section.settings.badge_top | image_url }}" width="{{ section.settings.badge_top }}" height="auto" alt="{{ section.settings.badge_top.alt }}">
+        </div>
+      {% endif %}
     <!-- Tab 1 -->
-
-    <div id="tab1" class="tab-pane ">
+  <div class="tabs-wrapper">
+    <div id="tab1" class="tab-pane">
       <div class="steps-slider tab1-slider">
         {% for block in section.blocks %}
           {% if block.type == 'tab1_step' %}
@@ -30,16 +35,9 @@
           {% endif %}
         {% endfor %}
       </div>
-      <div class="progress-container-tab">
-        <div
-          class="progress-tab"
-          style="--background-width:0%"
-          role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <span class="slider__label-tab sr-only">0% completed</span>
+       <div class="progressbar-container mobile">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="background-size:30% 100%;">
+          <span class="slider__label sr-only">0% completed</span>
         </div>
       </div>
     </div>
@@ -68,19 +66,28 @@
           {% endif %}
         {% endfor %}
       </div>
-      <div class="progress-container-tab">
-        <div
-          class="progress-tab"
-          style="--background-width:0%"
-          role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <span class="slider__label-tab sr-only">0% completed</span>
+       <div class="progressbar-container mobile">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="background-size:30% 100%;">
+          <span class="slider__label sr-only">0% completed</span>
         </div>
       </div>
     </div>
+    </div>
+
+    {% if section.settings.badge_btm != blank %}
+    <div class="imgbadge badge_bottom">
+      <img src="{{ section.settings.badge_btm | image_url }}" width="{{ section.settings.badge_btm }}" height="auto" alt="{{ section.settings.badge_btm.alt }}">
+    </div>
+  {% endif %}   
+
+  {% if section.settings.button_label != blank %}
+        <div class="steps-button center mobile">
+          <a class="button btn-light" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label -}}
+            {{- 'button-arrow.svg' | inline_asset_content }}
+          </a>
+        </div>
+      {% endif %}
   </div>
 </div>
 <script type="text/javascript" src="{{ 'product-steps-tab.js' | asset_url }}" defer ></script>
@@ -89,7 +96,18 @@
 {% schema %}
 {
   "name": "Tabs with Steps Slider",
+  "class": "tabs_sepslider_main",
   "settings": [
+     {
+      "type": "image_picker",
+      "id": "badge_top",
+      "label": "Badge 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_btm",
+      "label": "Badge 2"
+    },
     {
       "type": "text",
       "id": "tab1_title",
@@ -101,7 +119,18 @@
       "id": "tab2_title",
       "label": "Tab 2 Title",
       "default": "How Readfield Works?"
-    }
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    },
   ],
   "blocks": [
     {

@@ -325,6 +325,7 @@
     font-family: var(--Causten-Font);
     color: currentColor;
     max-width: 84%;
+    width:100%;
     margin: 0 auto 17px auto;
 }
 .bundle--item .card-media {
@@ -396,7 +397,7 @@
 .bundle-wrapper .progress{
     background-image: linear-gradient(to right, #4DC456, #4DC456);
 }
-.three-steps .progress{
+.three-steps .progress, .tabs-content .progress{
     background-image: linear-gradient(to right, #FC2032, #FC2032);
 }
 .progress .slider__label {
@@ -407,4 +408,7 @@
     .footer-bottom .footer-block__list-social{
         display:none !important;
     }
+}
+.tabs_sepslider_main{
+    overflow:hidden;
 }
