@@ -271,6 +271,7 @@
     flex-direction:column;
     justify-content:center;
     align-items:flex-start;
+    position:relative;
 }
 .bundle-wrapper .bundle-left h2{
     font-size:84px;
@@ -411,4 +412,7 @@
 }
 .tabs_sepslider_main{
     overflow:hidden;
+}
+.halo-recommendations-block .card-product .card-product__group{
+    display:none;
 }

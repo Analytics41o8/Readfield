@@ -6,16 +6,20 @@
         <h2 class="faq-title">{{ section.settings.heading }}</h2>
     {% endif %}  
     <div class="faq-wrapper">
-      <div class="faq-questions faqSlider">
-        {% for block in section.blocks %}
-          <button class="faq-question{% if forloop.first %} active{% endif %}" data-faq="{{ block.id }}">
-            {{ block.settings.question }}
-            <span class="rightArr"> </span>
-          </button>
-        {% endfor %}
-      </div>
-      <div class="faqprog progress mobileview" style="--background-width:25%" role="progressbar" aria-valuemin="0" aria-valuemax="100">
-          <span class="slider__label sr-only"></span>
+      <div class="faq-questions">
+        <div class="faqSlider">
+          {% for block in section.blocks %}
+            <button class="faq-question{% if forloop.first %} active{% endif %}" data-faq="{{ block.id }}">
+              {{ block.settings.question }}
+              <span class="rightArr"> </span>
+            </button>
+          {% endfor %}
+        </div>
+        <div class="progressbar-container mobile">
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="background-size:30% 100%;">
+            <span class="slider__label sr-only">0% completed</span>
+          </div>
+        </div>
       </div>
 
       <div class="faq-answers">

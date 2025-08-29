@@ -1320,6 +1320,7 @@ footer.footer .footer__content-top .container:before {
     font-size: 14px;
     color: var(--Fire-Red);
     border: 1px solid var(--Fire-Red);
+    min-width:auto;
 }
 
 .recipes-slider .slick-slide .recipe-content .btn:hover {
@@ -1714,11 +1715,12 @@ footer.footer .footer__content-top .container:before {
     display: block;
     background-image: url("data:image/svg+xml,%3Csvg width='12' height='20' viewBox='0 0 12 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.571297 0.643351C0.30177 0.912959 0.150358 1.27858 0.150358 1.6598C0.150358 2.04103 0.30177 2.40665 0.571297 2.67626L7.68791 9.79287L0.571297 16.9095C0.309409 17.1806 0.164497 17.5438 0.167773 17.9208C0.171048 18.2977 0.322249 18.6583 0.58881 18.9249C0.855371 19.1914 1.21596 19.3426 1.59292 19.3459C1.96988 19.3492 2.33305 19.2043 2.6042 18.9424L10.7373 10.8093C11.0068 10.5397 11.1582 10.1741 11.1582 9.79287C11.1582 9.41164 11.0068 9.04602 10.7373 8.77641L2.6042 0.643351C2.33459 0.373824 1.96898 0.222412 1.58775 0.222412C1.20652 0.222412 0.840905 0.373824 0.571297 0.643351Z' fill='%23530600'/%3E%3C/svg%3E%0A");
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: contain;
     width: 12px;
     height: 2rem;
     transition: all 0.5s;
     margin-top: -5px;
+    flex-shrink: 0;
 }
 
 .faq-wrapper .faq-questions .faq-question.active {
@@ -1803,7 +1805,7 @@ footer.footer .footer__content-top .container:before {
 .counter-section .wrpAbt:after {
     content: "";
     position: absolute;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
     width: 100%;
     height: 59px;
@@ -1857,6 +1859,7 @@ footer.footer .footer__content-top .container:before {
     line-height: 1;
     text-transform: uppercase;
     color: var(--Cream-Color);
+    flex-shrink: 0;
 }
 
 .counter-section .counter-grid .counter-item .counter-label {
@@ -1865,6 +1868,13 @@ footer.footer .footer__content-top .container:before {
     line-height: 1;
     text-transform: uppercase;
     color: var(--Cream-Color);
+}
+
+.counter-item .count-num {
+    display: flex;
+    justify-content: center;
+    line-height: 1;
+    margin-bottom: 3px;
 }
 
 .faq-wrapper .progress.mobileview {
@@ -1888,6 +1898,7 @@ footer.footer .footer__content-top .container:before {
     top: 1rem;
     left: -4rem;
     z-index: 1;
+    max-width:134px;
 }
 
 .brandAboutSec .bundle-wrapper {
@@ -1895,18 +1906,19 @@ footer.footer .footer__content-top .container:before {
     max-width: 100%;
     margin: 0 auto;
     position: relative;
-    padding: 7rem 14rem;
+    padding: 7rem 0;
 }
 
 .brandAboutSec .bundle-wrapper .bundle-left {
-    padding-left: 0;
+    padding:0 5rem 0 10rem;
     max-width: 35%;
-    padding-right: 5rem;
 }
 
 .brandAboutSec .bundle-wrapper .bundle-right {
     max-width: 65%;
     padding-left: 5rem;
+    padding-right:14rem;
+    position: relative;
 }
 
 .brandAboutSec .bundle-wrapper .bundle-left h2 {
@@ -1942,7 +1954,7 @@ footer.footer .footer__content-top .container:before {
     left: 0;
     width: 59px;
     height: 100%;
-    background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/bundel-save-rgt-clip.png?v=1755862111") no-repeat center / cover;
+    background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/bundel-save-rgt-clip.png?v=1755862111") no-repeat center left / auto 100%;
     pointer-events: none;
 }
 
@@ -1953,7 +1965,7 @@ footer.footer .footer__content-top .container:before {
     right: 0;
     width: 69px;
     height: 100%;
-    background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/Vector_Container.png?v=1755862317") no-repeat center / cover;
+    background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/Vector_Container.png?v=1755862317") no-repeat center right / auto 100%;
     pointer-events: none;
 }
 
@@ -1970,6 +1982,11 @@ footer.footer .footer__content-top .container:before {
     color: var(--white);
     max-width: 73%;
 }
+
+/* .brandAboutSec .bundle-wrapper .bundle-right .progress {
+    top: auto;
+    bottom: 0;
+} */
 
 .brandAboutSec .bundle--item .card-action .button,
 body:is(.template-product) .bundle-wrapper .bundle-right .bundle--item .card-action .button {
@@ -2721,6 +2738,9 @@ body:is(.template-product) .proud_maininner {
     line-height: 1;
     color: var(--Farm-Green);
     letter-spacing: normal;
+    min-width: auto;
+    border: none;
+    text-transform: inherit;
 }
 
 .halo-recommendations-block .products-flex .product .card .card-product .card-action.has-compare .button:hover {
@@ -2946,7 +2966,7 @@ body:is(.template-product) .proud_maininner {
     top: 0;
     left: 0;
     width: 100%;
-    height: 10rem;
+    height: 12rem;
     background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/lorem-prd-clips.png?v=1756202249") no-repeat center / cover;
     pointer-events: none;
 }
@@ -2979,7 +2999,7 @@ body:is(.template-product) .proud_maininner {
     padding: 0 15px;
     position: relative;
     z-index: 2;
-    margin-bottom: 14rem;
+    margin-bottom: 19rem;
 }
 
 .collecBundle .bundle-save .bundle-wrapper .bundle-left h2 {
@@ -3013,7 +3033,7 @@ body:is(.template-product) .proud_maininner {
     top: -1px;
     left: 0;
     width: 100%;
-    height: 181px;
+    height: 240px;
     background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/bundel_save-clip.png?v=1756202748") no-repeat center / cover;
     pointer-events: none;
     z-index: 1;
@@ -3022,7 +3042,7 @@ body:is(.template-product) .proud_maininner {
 .collecBundle .bundle-save:after {
     content: "";
     position: absolute;
-    top: 3rem;
+    top: 7rem;
     left: calc((100% - var(--page-width))/2);
     --page-width: 1250px;
     background: url("https://cdn.shopify.com/s/files/1/0708/6414/2525/files/high-quality-clip.png?v=1756203361") no-repeat center / cover;
@@ -3114,12 +3134,20 @@ body:is(.template-product) .proud_maininner {
 .contact-content-container .form-actions .button {
     background: var(--Fire-Red);
     color: var(--white);
+    display: inline-flex !important;
 }
 
 .contact-content-container .form-actions .button:hover {
     background: var(--Green);
 }
 
+.contact-content-container .form-actions {
+    text-align: center;
+}
+
+.bundle--item .product-item .card .card-product .card-action.has-compare {
+    display: block !important;
+}
 /* defaults page css end */
 
 @media only screen and (min-width: 1921px) {
@@ -3172,6 +3200,9 @@ body:is(.template-product) .proud_maininner {
     }
     .recipes-slider .slick-slide {
         margin: 0 1.5rem;
+    }
+    .contact-content-container .form-actions .button {
+        width: auto !important;
     }
 }
 

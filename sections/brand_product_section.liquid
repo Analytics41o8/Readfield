@@ -1,11 +1,18 @@
 <div class="bundle-save">
    
   <div class="page-width">
-     <div class="lfttg">
-        <img src="{{ section.settings.left_tag | image_url: width:section.settings.left_tag .width }}" alt="{{ section.settings.left_tag.alt }}" width="" height="" />
-     </div>
+      {% if section.settings.left_tag != blank %}
+        <div class="lfttg desktop">
+          <img src="{{ section.settings.left_tag | image_url: width:section.settings.left_tag .width }}" alt="{{ section.settings.left_tag.alt }}" width="" height="" />
+        </div>
+      {% endif %}
     <div class="bundle-wrapper">
       <div class="bundle-left">
+      {% if section.settings.left_tag != blank %}
+        <div class="lfttg mobile">
+          <img src="{{ section.settings.left_tag | image_url: width:section.settings.left_tag .width }}" alt="{{ section.settings.left_tag.alt }}" width="" height="" />
+        </div>
+      {% endif %}
         <h2>{{ section.settings.heading }}</h2>
         <p>{{ section.settings.subheading }}</p>
         <a href="{{ section.settings.button_link }}" class="btn button btn-green">{{ section.settings.button_label }} {{ 'button-arrow.svg' | inline_asset_content }}</a>
@@ -31,8 +38,13 @@
                 
           {% endfor %}
         </div>
-        <div class="progress" style="--background-width:25%" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        {% comment %} <div class="progress" style="--background-width:25%" role="progressbar" aria-valuemin="0" aria-valuemax="100">
           <span class="slider__label sr-only"></span>
+        </div> {% endcomment %}
+         <div class="progressbar-container bundleProgg">
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="background-size:20% 100%;">
+            <span class="slider__label sr-only"></span>
+          </div>
         </div>
     </div>
   </div>

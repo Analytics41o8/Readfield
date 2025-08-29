@@ -192,24 +192,61 @@ colBundle();
 
   // brand story page banner
 
-  // $('.bundle-slider-left').slick({
-  //     slidesToShow: 2,
-  //     slidesToScroll: 1,
-  //     arrows: false,
-  //     autoplay: true,
-  //     autoplaySpeed: 2000,
-  //     infinite: true      
-  //   });
-  //   $('.bundle-slider-right').slick({
-  //     slidesToShow: 2,
-  //     slidesToScroll: 1,
-  //     arrows: false,
-  //     autoplay: true,
-  //     autoplaySpeed: 2000,
-  //     infinite: true,
-  //     // centerMode: false,
-  //     // variableWidth: false,     
-  //   });
+  $('.cl-bundle-slider-left').slick({
+      slidesToShow: 1.3,
+      slidesToScroll: 1,
+      arrows: false,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      infinite: true      
+    });
+    $('.cl-bundle-slider-right').slick({
+      slidesToShow: 1.3,
+      slidesToScroll: 1,
+      arrows: false,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      infinite: true,
+      // centerMode: false,
+      // variableWidth: false,     
+    });
+
+     $('.mob-bundle-slider').slick({
+      slidesToShow: 1.3,
+      slidesToScroll: 1,
+      arrows: false,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      infinite: true, 
+      responsive: [
+      {
+        breakpoint: 992,
+        settings: {
+          slidesToShow: 3,
+          centerMode: true,
+          centerPadding: '70px' 
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+          centerMode: true,
+          centerPadding: '70px'
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          centerMode: true,
+          centerPadding: '70px',
+          initialSlide: 1
+        }
+      }
+    ]  
+    });
+    
 
 
 // faq section brand story page
@@ -296,22 +333,35 @@ colBundle();
       if (!$(".faqSlider").hasClass("slick-initialized")) {
 
      var $slider = $('.faqSlider');
-      var $progressBar = $('.faqprog.progress');
-      var $progressBarLabel = $( '.faqprog .slider__label' );
+      var $progressBar = $('.faq-questions .progress');
+      var $progressBarLabel = $( '.faq-questions .slider__label' );
       
-      $slider.on('beforeChange', function(event, slick, currentSlide, nextSlide) {   
-        var totalSlides = slick.slideCount - slick.options.slidesToShow; // total moves possible
-        var calc = (nextSlide / totalSlides) * 100;
+      // $slider.on('beforeChange', function(event, slick, currentSlide, nextSlide) {   
+      //   var totalSlides = slick.slideCount - slick.options.slidesToShow; // total moves possible
+      //   var calc = (nextSlide / totalSlides) * 100;
         
-        $progressBar
-          .css('--background-width', calc + '%')
-          .attr('aria-valuenow', calc );
+      //   $progressBar
+      //     .css('--background-width', calc + '%')
+      //     .attr('aria-valuenow', calc );
         
-        $progressBarLabel.text( calc + '% completed' );
-      });
+      //   $progressBarLabel.text( calc + '% completed' );
+      // });
+
+       $slider.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
+      var slidesToShow = slick.options.slidesToShow;
+      if (typeof slidesToShow === 'string') {
+        slidesToShow = parseFloat(slidesToShow);
+      }
+      var totalSlides = Math.max(1, slick.slideCount - Math.floor(slidesToShow));
+      var calc = Math.min(100, (nextSlide / totalSlides) * 100);
+      $progressBar
+        .css('background-size', calc + '% 100%')
+        .attr('aria-valuenow', calc);
+      $progressBarLabel.text(Math.round(calc) + '% completed');
+    });
       
       $slider.slick({
-        slidesToShow: 2.5,
+        slidesToShow: 2,
         slidesToScroll: 1,
         arrows: false,
         speed: 400,

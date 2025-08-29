@@ -1,24 +1,33 @@
 <div class="dual-banner">
   <div class="page-width">
     <div class="dual-banner__inner">
-      
       <!-- Left Slider -->
-      <div class="dual-banner__slider dektopView">
-        <div class="bundle-slider-left">
-        {% for block in section.blocks %}
-          {% if block.type == "imageleft" %}
-            <div class="dual-banner__image">
-              {% if block.settings.image != blank %}
-                <img src="{{ block.settings.image | image_url: width: block.settings.image.width }}" alt="{{ block.settings.image.alt | escape }}"  width="" height="" />
-              {% endif %}
-            </div>
-          {% endif %}
-        {% endfor %}
+      <div class="dual-banner__slider dektopView desktop">
+        <div class="cl-bundle-slider-left">
+          {% for block in section.blocks %}
+            {% if block.type == 'imageleft' %}
+              <div class="dual-banner__image">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    width=""
+                    height=""
+                  >
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
         </div>
         <div class="lftTagImg">
-            {% if section.settings.left_tag_img != blank %}
-                <img src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}" alt="{{ section.settings.left_tag_img.alt | escape }}"  width="" height="" />
-            {% endif %}
+          {% if section.settings.left_tag_img != blank %}
+            <img
+              src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}"
+              alt="{{ section.settings.left_tag_img.alt | escape }}"
+              width=""
+              height=""
+            >
+          {% endif %}
         </div>
       </div>
 
@@ -36,77 +45,150 @@
       </div>
 
       <!-- Right Slider -->
-      <div class="dual-banner__slider dektopView">
-        <div class="bundle-slider-right">
-        {% for block in section.blocks %}
-          {% if block.type == "imageright" %}
-            <div class="dual-banner__image">
-              {% if block.settings.image != blank %}
-                <img src="{{ block.settings.image | image_url: width: block.settings.image.width }}" alt="{{ block.settings.image.alt | escape }}" width="" height="" />
-              {% endif %}
-            </div>
-          {% endif %}
-        {% endfor %}
-        </div>
-         <div class="rightTagImg">
-            {% if section.settings.right_tag_img != blank %}
-                <img src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}" alt="{{ section.settings.right_tag_img.alt | escape }}"  width="" height="" />
+      <div class="dual-banner__slider dektopView desktop">
+        <div class="cl-bundle-slider-right">
+          {% for block in section.blocks %}
+            {% if block.type == 'imageright' %}
+              <div class="dual-banner__image">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    width=""
+                    height=""
+                  >
+                {% endif %}
+              </div>
             {% endif %}
+          {% endfor %}
+        </div>
+        <div class="rightTagImg">
+          {% if section.settings.right_tag_img != blank %}
+            <img
+              src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}"
+              alt="{{ section.settings.right_tag_img.alt | escape }}"
+              width=""
+              height=""
+            >
+          {% endif %}
         </div>
       </div>
 
-      
-        <div class="dual-banner__slider mobileView">
-            <div class="lftTagImg">
-                {% if section.settings.left_tag_img != blank %}
-                    <img src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}" alt="{{ section.settings.left_tag_img.alt | escape }}"  width="" height="" />
-                {% endif %}
-            </div>
-
-            <div class="bundle-slider-left">
-                {% for block in section.blocks %}
-               
-                    <div class="dual-banner__image">
-                    {% if block.settings.image != blank %}
-                        <img src="{{ block.settings.image | image_url: width: block.settings.image.width }}" alt="{{ block.settings.image.alt | escape }}"  width="" height="" />
-                    {% endif %}
-                    </div>
-          
-                {% endfor %}
-             </div>       
-            <div class="rightTagImg">
-                {% if section.settings.right_tag_img != blank %}
-                    <img src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}" alt="{{ section.settings.right_tag_img.alt | escape }}"  width="" height="" />
-                {% endif %}
-            </div>
+      <div class="dual-banner__slider mobileView mobile">
+        <div class="lftTagImg">
+          {% if section.settings.left_tag_img != blank %}
+            <img
+              src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}"
+              alt="{{ section.settings.left_tag_img.alt | escape }}"
+              width=""
+              height=""
+            >
+          {% endif %}
         </div>
 
+       
+          <div class="mob-bundle-slider">
+            {% for block in section.blocks %}
+                <div class="mob_dual-banner__image">
+                  {% if block.settings.image != blank %}
+                    <img
+                      src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                      alt="{{ block.settings.image.alt | escape }}"
+                      width=""
+                      height=""
+                    >
+                  {% endif %}
+                </div>
+            {% endfor %}
+          </div>
+        
 
-
+        <div class="rightTagImg">
+          {% if section.settings.right_tag_img != blank %}
+            <img
+              src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}"
+              alt="{{ section.settings.right_tag_img.alt | escape }}"
+              width=""
+              height=""
+            >
+          {% endif %}
+        </div>
+      </div> 
+      
     </div>
   </div>
 </div>
+{% comment %} <div class="brand-mob">
+  <div class="lftTagImg">
+    {% if section.settings.left_tag_img != blank %}
+      <img
+        src="{{ section.settings.left_tag_img | image_url: width: section.settings.left_tag_img.width }}"
+        alt="{{ section.settings.left_tag_img.alt | escape }}"
+        width=""
+        height=""
+      >
+    {% endif %}
+  </div>
+  <div class="mob-bundle-slider">
+    {% for block in section.blocks %}
+      <div class="mob_dual-banner__image">
+        {% if block.settings.image != blank %}
+          <img
+            src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+            alt="{{ block.settings.image.alt | escape }}"
+            width=""
+            height=""
+          >
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="rightTagImg">
+    {% if section.settings.right_tag_img != blank %}
+      <img
+        src="{{ section.settings.right_tag_img | image_url: width: section.settings.right_tag_img.width }}"
+        alt="{{ section.settings.right_tag_img.alt | escape }}"
+        width=""
+        height=""
+      >
+    {% endif %}
+  </div>
+</div> {% endcomment %}
 
-{% comment %} <script>
-  $(document).ready(function(){
-    $('.bundle-slider-left').slick({
-      slidesToShow: 2.3,
-      slidesToScroll: 1,
-      arrows: false,
-      autoplay: true,
-      autoplaySpeed: 2000,
-      infinite: true      
-    });
-    $('.bundle-slider-right').slick({
-      slidesToShow: 2.3,
-      slidesToScroll: 1,
-      arrows: false,
-      autoplay: true,
-      autoplaySpeed: 2000,
-      infinite: true      
-    });
+{% comment %}
+  <script>
+  $(document).ready(function () {
+    if ($(window).width() > 767) {
+      $('.cl-bundle-slider-left').slick({
+        slidesToShow: 1.3,
+        slidesToScroll: 1,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        infinite: true,
+      });
+      $('.cl-bundle-slider-right').slick({
+        slidesToShow: 1.3,
+        slidesToScroll: 1,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        infinite: true,
+      });
+    } else {
+      $('.mob-bundle-slider-left').slick({
+        slidesToShow: 1.3,
+        slidesToScroll: 1,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        infinite: true,
+      });
+    }
   });
-</script> {% endcomment %}
+
+  </script>
+{% endcomment %}
 
 {% schema %}
 {
@@ -135,13 +217,13 @@
     {
       "type": "image_picker",
       "id": "left_tag_img",
-      "label": "Left tag Image",      
+      "label": "Left tag Image"
     },
     {
       "type": "image_picker",
       "id": "right_tag_img",
-      "label": "Right tag image",      
-    },
+      "label": "Right tag image"
+    }
   ],
   "blocks": [
     {

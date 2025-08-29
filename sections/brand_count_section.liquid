@@ -7,11 +7,12 @@
     <div class="counter-grid">
       {% for block in section.blocks %}
         <div class="counter-item">
-            
-        {% if block.settings.show_plus == true %}
-            <span class="counter-plus">+</span>
-          {% endif %}
-          <span class="counter-number" data-value="{{ block.settings.number }}">0</span>
+            <div class="count-num">
+              {% if block.settings.show_plus == true %}
+                <span class="counter-plus">+</span>
+              {% endif %}
+              <span class="counter-number" data-value="{{ block.settings.number }}">0</span>
+            </div>
           <p class="counter-label">{{ block.settings.label }}</p>
         </div>
       {% endfor %}
@@ -61,6 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 {% schema %}
 {
   "name": "Counter Section",
+  "class": "brand_counter_secmain",
   "settings": [
     {
       "type": "text",
